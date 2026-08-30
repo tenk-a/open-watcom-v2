@@ -134,14 +134,15 @@ static struct STRUCT_cfloat( 10 )   MaxPosFloat = {
 };
 
 /*
- * MinPosFloat 1.17549435e-38
+ * MinPosFloat 7.0064923216240854e-46 (half the smallest positive subnormal;
+ * anything at or above this rounds to a representable subnormal)
  */
-static struct STRUCT_cfloat( 10 )   MinPosFloat = {
-    -37,        /* exponent ten */
-    9,          /* mantissa length ten */
+static struct STRUCT_cfloat( 18 )   MinPosFloat = {
+    -45,        /* exponent ten */
+    17,         /* mantissa length ten */
     0,          /* allocation length */
     1,          /* positive */
-    { '1','1','7','5','4','9','4','3','5',0 }
+    { '7','0','0','6','4','9','2','3','2','1','6','2','4','0','8','5','4',0 }
 };
 
 /*
@@ -156,14 +157,15 @@ static struct STRUCT_cfloat( 18 )   MaxPosDouble = {
 };
 
 /*
- * MinPosDouble 2.2250738585072014e-308
+ * MinPosDouble 2.4703282292062327e-324 (half the smallest positive subnormal;
+ * anything at or above this rounds to a representable subnormal)
  */
 static struct STRUCT_cfloat( 18 )   MinPosDouble = {
-    -307,       /* exponent ten */
+    -323,       /* exponent ten */
     17,         /* mantissa length ten */
     0,          /* allocation length */
     1,          /* positive */
-    { '2','2','2','5','0','7','3','8','5','8','5','0','7','2','0','1','4',0 }
+    { '2','4','7','0','3','2','8','2','2','9','2','0','6','2','3','2','7',0 }
 };
 
 static signed_64    CFGetDec64( const char *str )
