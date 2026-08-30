@@ -1225,7 +1225,7 @@ static bool isReturnIdentical( TYPE sym1, TYPE sym2 )
 
     ok = TypesSameExclude( FunctionDeclarationType( sym1 )->of
                            , FunctionDeclarationType( sym2 )->of
-                           , TC1_NOT_ENUM_CHAR );
+                           , TC1_NOT_ENUM_CHAR | TC1_FUN_LINKAGE );
 
     return( ok );
 }
