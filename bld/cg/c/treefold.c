@@ -375,6 +375,15 @@ tn      FoldTimes( tn left, tn rite, const type_def *tipe )
             ri = CFConvertByType( rv, tipe );
             ri = li * ri;
             fold = IntToType( ri, tipe );
+        } else if( (tipe->attr & TYPE_FLOAT) == 0 ) {
+            signed_64   li64;
+            signed_64   ri64;
+            signed_64   val64;
+
+            li64 = CFGetInteger64Value( lv );
+            ri64 = CFGetInteger64Value( rv );
+            U64Mul( &val64, &li64, &ri64 );
+            fold = Int64ToType( val64, tipe );
         } else {
             fold = CFToType( CFMul( &cgh, left->u.name->c.u.cfval, rv ), tipe );
         }
@@ -454,6 +463,15 @@ tn      FoldMinus( tn left, tn rite, const type_def *tipe )
                 ri = CFConvertByType( rv, tipe );
                 ri = li - ri;
                 fold = IntToType( ri, tipe );
+            } else if( (tipe->attr & TYPE_FLOAT) == 0 ) {
+                signed_64   li64;
+                signed_64   ri64;
+                signed_64   val64;
+
+                li64 = CFGetInteger64Value( lv );
+                ri64 = CFGetInteger64Value( rv );
+                U64Sub( &val64, &li64, &ri64 );
+                fold = Int64ToType( val64, tipe );
             } else {
                 fold = CFToType( CFSub( &cgh, lv, rite->u.name->c.u.cfval ),
                                   tipe );
@@ -516,6 +534,15 @@ tn      FoldPlus( tn left, tn rite, const type_def *tipe )
                 ri = CFConvertByType( rv, tipe );
                 ri = li + ri;
                 fold = IntToType( ri, tipe );
+            } else if( (tipe->attr & TYPE_FLOAT) == 0 ) {
+                signed_64   li64;
+                signed_64   ri64;
+                signed_64   val64;
+
+                li64 = CFGetInteger64Value( lv );
+                ri64 = CFGetInteger64Value( rv );
+                U64Add( &val64, &li64, &ri64 );
+                fold = Int64ToType( val64, tipe );
             } else {
                 fold = CFToType( CFAdd( &cgh, lv, rite->u.name->c.u.cfval ),
                                   tipe );
