@@ -7896,13 +7896,15 @@ static tb_status typesBind( type_bind_info *data, bool is_function )
             /* TODO: check type */
             if( (*b_top)->op == PT_INT_CONSTANT ) {
                 SYMBOL sym = ScopeYYMember( data->parm_scope, (*u_top)->u.id.name )->name_syms;
+                INT_CONSTANT icon;
 
                 if( ( sym->id == SYMC_NULL ) && ( sym->u.sval == 0 ) ) {
                     sym->id = SYMC_STATIC;
                     DgStoreConstScalar( *b_top, (*b_top)->type, sym );
                 }
 
-                if( sym->u.sval != (*b_top)->u.int_constant ) {
+                SymConstantValue( sym, &icon );
+                if( !U64isEq( icon.value, (*b_top)->u.int64_constant ) ) {
                     // already bound to different value
                     PTreeFree( *b_top );
                     PTreeFree( *u_top );
