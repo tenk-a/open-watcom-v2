@@ -110,7 +110,13 @@ static SCOPE tempScope;         // NULL or scope for temporaries
 SCOPE ScopeForTemps(            // FIND SCOPE FOR TEMPORARIES
     void )
 {
-    return( tempScope == NULL ? GetCurrScope() : tempScope );
+    SCOPE scope;
+
+    scope = ( tempScope == NULL ) ? GetCurrScope() : tempScope;
+    while( scope != NULL && ScopeType( scope, SCOPE_CLASS ) ) {
+        scope = scope->enclosing;
+    }
+    return( scope );
 }
 
 
