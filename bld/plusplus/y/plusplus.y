@@ -3457,6 +3457,8 @@ braced-initializer
     { DataInitPop(); }
     | brace-start initializer-list         Y_RIGHT_BRACE
     { DataInitPop(); }
+    | brace-start                          Y_RIGHT_BRACE
+    { DataInitPop(); }
     ;
 
 brace-start

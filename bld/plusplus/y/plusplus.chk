@@ -685,9 +685,9 @@ Y_LEFT_BRACE Y_RIGHT_BRACE Y_SEMI_COLON Y_TYPENAME Y_SCOPED_TYPE_NAME
 
 s/r conflict in state 565 on Y_TYPENAME:
 	shift to 762
-709 (2c5): typename-special-init <-
+710 (2c6): typename-special-init <-
 
-Sample sentence(s) for reduce of rule 709:
+Sample sentence(s) for reduce of rule 710:
   Y_TEMPLATE Y_LT .
 Y_TYPENAME Y_SCOPED_TYPE_NAME Y_EQUAL 
 Sample sentence(s) for shift to state 762:
@@ -827,9 +827,9 @@ Y_LEFT_PAREN Y_TYPENAME Y_SCOPED_TYPE_NAME
 
 s/r conflict in state 888 on Y_TYPENAME:
 	shift to 762
-709 (2c5): typename-special-init <-
+710 (2c6): typename-special-init <-
 
-Sample sentence(s) for reduce of rule 709:
+Sample sentence(s) for reduce of rule 710:
   Y_TEMPLATE Y_LT Y_INT Y_COMMA .
 Y_TYPENAME Y_SCOPED_TYPE_NAME Y_EQUAL 
 Sample sentence(s) for shift to state 762:
@@ -849,7 +849,7 @@ Sample sentence(s) for shift to state 763:
 Y_CLASS Y_GT_SPECIAL Y_TYPENAME Y_SCOPED_TYPE_NAME Y_SEMI_COLON 
 ---
 
-s/r conflict in state 940 on Y_TIMES:
+s/r conflict in state 941 on Y_TIMES:
 	shift to 859
 213 (0d5): partial-ptr-declarator <- Y_SCOPED_TIMES cv-qualifier-seq-opt
 
@@ -861,7 +861,7 @@ Sample sentence(s) for shift to state 859:
 Y_TIMES Y_DEFARG_END $eof 
 ---
 
-s/r conflict in state 941 on Y_TIMES:
+s/r conflict in state 942 on Y_TIMES:
 	shift to 859
 211 (0d3): partial-ptr-declarator <- Y_TIMES cv-qualifier-seq-opt
 
@@ -873,7 +873,7 @@ Sample sentence(s) for shift to state 859:
 Y_TIMES Y_DEFARG_END $eof 
 ---
 
-r/r conflict in state 944 on $eof:
+r/r conflict in state 945 on $eof:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -885,7 +885,7 @@ Sample sentence(s) for reduce of rule 132:
 Y_DEFARG_END $eof 
 ---
 
-r/r conflict in state 944 on Y_COMMA:
+r/r conflict in state 945 on Y_COMMA:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -897,7 +897,7 @@ Sample sentence(s) for reduce of rule 132:
   Will never shift token 'Y_COMMA' in this context
 ---
 
-r/r conflict in state 944 on Y_QUESTION:
+r/r conflict in state 945 on Y_QUESTION:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -909,7 +909,7 @@ Sample sentence(s) for reduce of rule 132:
   Will never shift token 'Y_QUESTION' in this context
 ---
 
-r/r conflict in state 944 on Y_COLON:
+r/r conflict in state 945 on Y_COLON:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -921,7 +921,7 @@ Sample sentence(s) for reduce of rule 132:
   Will never shift token 'Y_COLON' in this context
 ---
 
-r/r conflict in state 944 on Y_SEMI_COLON:
+r/r conflict in state 945 on Y_SEMI_COLON:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -933,7 +933,7 @@ Sample sentence(s) for reduce of rule 132:
   Will never shift token 'Y_SEMI_COLON' in this context
 ---
 
-r/r conflict in state 944 on Y_RIGHT_PAREN:
+r/r conflict in state 945 on Y_RIGHT_PAREN:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -945,7 +945,7 @@ Sample sentence(s) for reduce of rule 132:
   Will never shift token 'Y_RIGHT_PAREN' in this context
 ---
 
-r/r conflict in state 944 on Y_RIGHT_BRACKET:
+r/r conflict in state 945 on Y_RIGHT_BRACKET:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -957,7 +957,7 @@ Sample sentence(s) for reduce of rule 132:
   Will never shift token 'Y_RIGHT_BRACKET' in this context
 ---
 
-r/r conflict in state 944 on Y_RIGHT_BRACE:
+r/r conflict in state 945 on Y_RIGHT_BRACE:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -969,7 +969,7 @@ Sample sentence(s) for reduce of rule 132:
   Will never shift token 'Y_RIGHT_BRACE' in this context
 ---
 
-r/r conflict in state 944 on Y_EQUAL:
+r/r conflict in state 945 on Y_EQUAL:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -981,7 +981,7 @@ Sample sentence(s) for reduce of rule 132:
   Will never shift token 'Y_EQUAL' in this context
 ---
 
-r/r conflict in state 944 on Y_EQ:
+r/r conflict in state 945 on Y_EQ:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -993,7 +993,7 @@ Sample sentence(s) for reduce of rule 132:
 Y_EQ Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 944 on Y_NE:
+r/r conflict in state 945 on Y_NE:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1005,7 +1005,7 @@ Sample sentence(s) for reduce of rule 132:
 Y_NE Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 944 on Y_OR:
+r/r conflict in state 945 on Y_OR:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1017,7 +1017,7 @@ Sample sentence(s) for reduce of rule 132:
 Y_OR Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 944 on Y_OR_EQUAL:
+r/r conflict in state 945 on Y_OR_EQUAL:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1029,7 +1029,7 @@ Sample sentence(s) for reduce of rule 132:
   Will never shift token 'Y_OR_EQUAL' in this context
 ---
 
-r/r conflict in state 944 on Y_OR_OR:
+r/r conflict in state 945 on Y_OR_OR:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1041,7 +1041,7 @@ Sample sentence(s) for reduce of rule 132:
 Y_OR_OR Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 944 on Y_AND:
+r/r conflict in state 945 on Y_AND:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1053,7 +1053,7 @@ Sample sentence(s) for reduce of rule 132:
 Y_AND Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 944 on Y_AND_EQUAL:
+r/r conflict in state 945 on Y_AND_EQUAL:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1065,7 +1065,7 @@ Sample sentence(s) for reduce of rule 132:
   Will never shift token 'Y_AND_EQUAL' in this context
 ---
 
-r/r conflict in state 944 on Y_AND_AND:
+r/r conflict in state 945 on Y_AND_AND:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1077,7 +1077,7 @@ Sample sentence(s) for reduce of rule 132:
 Y_AND_AND Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 944 on Y_XOR:
+r/r conflict in state 945 on Y_XOR:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1089,7 +1089,7 @@ Sample sentence(s) for reduce of rule 132:
 Y_XOR Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 944 on Y_XOR_EQUAL:
+r/r conflict in state 945 on Y_XOR_EQUAL:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1101,7 +1101,7 @@ Sample sentence(s) for reduce of rule 132:
   Will never shift token 'Y_XOR_EQUAL' in this context
 ---
 
-r/r conflict in state 944 on Y_GT:
+r/r conflict in state 945 on Y_GT:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1113,7 +1113,7 @@ Sample sentence(s) for reduce of rule 132:
 Y_GT Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 944 on Y_GE:
+r/r conflict in state 945 on Y_GE:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1125,7 +1125,7 @@ Sample sentence(s) for reduce of rule 132:
 Y_GE Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 944 on Y_LT:
+r/r conflict in state 945 on Y_LT:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1137,7 +1137,7 @@ Sample sentence(s) for reduce of rule 132:
 Y_LT Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 944 on Y_LE:
+r/r conflict in state 945 on Y_LE:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1149,7 +1149,7 @@ Sample sentence(s) for reduce of rule 132:
 Y_LE Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 944 on Y_LSHIFT:
+r/r conflict in state 945 on Y_LSHIFT:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1161,7 +1161,7 @@ Sample sentence(s) for reduce of rule 132:
 Y_LSHIFT Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 944 on Y_LSHIFT_EQUAL:
+r/r conflict in state 945 on Y_LSHIFT_EQUAL:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1173,7 +1173,7 @@ Sample sentence(s) for reduce of rule 132:
   Will never shift token 'Y_LSHIFT_EQUAL' in this context
 ---
 
-r/r conflict in state 944 on Y_RSHIFT:
+r/r conflict in state 945 on Y_RSHIFT:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1185,7 +1185,7 @@ Sample sentence(s) for reduce of rule 132:
 Y_RSHIFT Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 944 on Y_RSHIFT_EQUAL:
+r/r conflict in state 945 on Y_RSHIFT_EQUAL:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1197,7 +1197,7 @@ Sample sentence(s) for reduce of rule 132:
   Will never shift token 'Y_RSHIFT_EQUAL' in this context
 ---
 
-r/r conflict in state 944 on Y_PLUS:
+r/r conflict in state 945 on Y_PLUS:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1209,7 +1209,7 @@ Sample sentence(s) for reduce of rule 132:
 Y_PLUS Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 944 on Y_PLUS_EQUAL:
+r/r conflict in state 945 on Y_PLUS_EQUAL:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1221,7 +1221,7 @@ Sample sentence(s) for reduce of rule 132:
   Will never shift token 'Y_PLUS_EQUAL' in this context
 ---
 
-r/r conflict in state 944 on Y_MINUS:
+r/r conflict in state 945 on Y_MINUS:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1233,7 +1233,7 @@ Sample sentence(s) for reduce of rule 132:
 Y_MINUS Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 944 on Y_MINUS_EQUAL:
+r/r conflict in state 945 on Y_MINUS_EQUAL:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1245,7 +1245,7 @@ Sample sentence(s) for reduce of rule 132:
   Will never shift token 'Y_MINUS_EQUAL' in this context
 ---
 
-r/r conflict in state 944 on Y_TIMES:
+r/r conflict in state 945 on Y_TIMES:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1257,7 +1257,7 @@ Sample sentence(s) for reduce of rule 132:
 Y_TIMES Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 944 on Y_TIMES_EQUAL:
+r/r conflict in state 945 on Y_TIMES_EQUAL:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1269,7 +1269,7 @@ Sample sentence(s) for reduce of rule 132:
   Will never shift token 'Y_TIMES_EQUAL' in this context
 ---
 
-r/r conflict in state 944 on Y_DIV:
+r/r conflict in state 945 on Y_DIV:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1281,7 +1281,7 @@ Sample sentence(s) for reduce of rule 132:
 Y_DIV Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 944 on Y_DIV_EQUAL:
+r/r conflict in state 945 on Y_DIV_EQUAL:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1293,7 +1293,7 @@ Sample sentence(s) for reduce of rule 132:
   Will never shift token 'Y_DIV_EQUAL' in this context
 ---
 
-r/r conflict in state 944 on Y_PERCENT:
+r/r conflict in state 945 on Y_PERCENT:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1305,7 +1305,7 @@ Sample sentence(s) for reduce of rule 132:
 Y_PERCENT Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 944 on Y_PERCENT_EQUAL:
+r/r conflict in state 945 on Y_PERCENT_EQUAL:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1317,7 +1317,7 @@ Sample sentence(s) for reduce of rule 132:
   Will never shift token 'Y_PERCENT_EQUAL' in this context
 ---
 
-r/r conflict in state 944 on Y_DOT_DOT_DOT:
+r/r conflict in state 945 on Y_DOT_DOT_DOT:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1329,7 +1329,7 @@ Sample sentence(s) for reduce of rule 132:
   Will never shift token 'Y_DOT_DOT_DOT' in this context
 ---
 
-r/r conflict in state 944 on Y_DOT_STAR:
+r/r conflict in state 945 on Y_DOT_STAR:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1341,7 +1341,7 @@ Sample sentence(s) for reduce of rule 132:
 Y_DOT_STAR Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 944 on Y_ARROW_STAR:
+r/r conflict in state 945 on Y_ARROW_STAR:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1353,7 +1353,7 @@ Sample sentence(s) for reduce of rule 132:
 Y_ARROW_STAR Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 944 on Y_SEG_OP:
+r/r conflict in state 945 on Y_SEG_OP:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1365,7 +1365,7 @@ Sample sentence(s) for reduce of rule 132:
 Y_SEG_OP Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 944 on Y_DEFARG_END:
+r/r conflict in state 945 on Y_DEFARG_END:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1377,7 +1377,7 @@ Sample sentence(s) for reduce of rule 132:
 Y_DEFARG_END $eof 
 ---
 
-r/r conflict in state 944 on Y_GT_SPECIAL:
+r/r conflict in state 945 on Y_GT_SPECIAL:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1389,7 +1389,7 @@ Sample sentence(s) for reduce of rule 132:
   Will never shift token 'Y_GT_SPECIAL' in this context
 ---
 
-s/r conflict in state 944 on Y_LEFT_PAREN:
+s/r conflict in state 945 on Y_LEFT_PAREN:
 	shift to 853
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1401,7 +1401,7 @@ Sample sentence(s) for shift to state 853:
 Y_LEFT_PAREN Y_TYPENAME Y_SCOPED_TYPE_NAME 
 ---
 
-s/r conflict in state 983 on Y_TEMPLATE_SCOPED_TILDE:
+s/r conflict in state 984 on Y_TEMPLATE_SCOPED_TILDE:
 	shift to 314
 290 (122): qualified-type-specifier <- nested-name-specifier
 
@@ -1415,7 +1415,7 @@ Y_TEMPLATE_SCOPED_TILDE Y_ID Y_SEMI_COLON Y_TYPENAME
 Y_SCOPED_TYPE_NAME 
 ---
 
-s/r conflict in state 983 on Y_TEMPLATE_SCOPED_OPERATOR:
+s/r conflict in state 984 on Y_TEMPLATE_SCOPED_OPERATOR:
 	shift to 122
 290 (122): qualified-type-specifier <- nested-name-specifier
 
@@ -1427,21 +1427,21 @@ Sample sentence(s) for shift to state 122:
 Y_TEMPLATE_SCOPED_OPERATOR Y_TYPENAME Y_SCOPED_TYPE_NAME Y_SEMI_COLON 
 ---
 
-s/r conflict in state 983 on Y_TEMPLATE_SCOPED_UNKNOWN_ID:
-	shift to 1034
+s/r conflict in state 984 on Y_TEMPLATE_SCOPED_UNKNOWN_ID:
+	shift to 1035
 290 (122): qualified-type-specifier <- nested-name-specifier
 
 Sample sentence(s) for reduce of rule 290:
   Y_UNION Y_LEFT_BRACE Y_TEMPLATE_NAME Y_LT Y_GT_SPECIAL .
 Y_TEMPLATE_SCOPED_UNKNOWN_ID Y_SEMI_COLON Y_TYPENAME 
 Y_SCOPED_TYPE_NAME 
-Sample sentence(s) for shift to state 1034:
+Sample sentence(s) for shift to state 1035:
   Y_UNION Y_LEFT_BRACE Y_TEMPLATE_NAME Y_LT Y_GT_SPECIAL .
 Y_TEMPLATE_SCOPED_UNKNOWN_ID Y_SEMI_COLON Y_TYPENAME 
 Y_SCOPED_TYPE_NAME 
 ---
 
-s/r conflict in state 983 on Y_TEMPLATE_SCOPED_ID:
+s/r conflict in state 984 on Y_TEMPLATE_SCOPED_ID:
 	shift to 319
 290 (122): qualified-type-specifier <- nested-name-specifier
 
@@ -1453,7 +1453,7 @@ Sample sentence(s) for shift to state 319:
 Y_TEMPLATE_SCOPED_ID Y_SEMI_COLON Y_TYPENAME Y_SCOPED_TYPE_NAME 
 ---
 
-r/r conflict in state 984 on Y_SEMI_COLON:
+r/r conflict in state 985 on Y_SEMI_COLON:
  47 (02f): id-expression <- qualified-id (unit production)
  26 (01a): access-declaration <- qualified-id
 
@@ -1465,7 +1465,7 @@ Sample sentence(s) for reduce of rule 26:
 Y_SEMI_COLON Y_TYPENAME Y_SCOPED_TYPE_NAME 
 ---
 
-r/r conflict in state 985 on Y_SEMI_COLON:
+r/r conflict in state 986 on Y_SEMI_COLON:
 282 (11a): simple-type-specifier <- qualified-type-specifier (unit production)
  27 (01b): access-declaration <- qualified-type-specifier
 
@@ -1477,7 +1477,7 @@ Sample sentence(s) for reduce of rule 27:
 Y_SEMI_COLON Y_TYPENAME Y_SCOPED_TYPE_NAME 
 ---
 
-r/r conflict in state 988 on Y_SEMI_COLON:
+r/r conflict in state 989 on Y_SEMI_COLON:
 413 (19d): declarator-id <- Y_SCOPED_UNKNOWN_ID
  28 (01c): access-declaration <- Y_SCOPED_UNKNOWN_ID
 
@@ -1489,7 +1489,7 @@ Sample sentence(s) for reduce of rule 28:
 Y_SEMI_COLON Y_TYPENAME Y_SCOPED_TYPE_NAME 
 ---
 
-r/r conflict in state 998 on $eof:
+r/r conflict in state 999 on $eof:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1503,7 +1503,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN .
 Y_DEFARG_END $eof 
 ---
 
-r/r conflict in state 998 on Y_COMMA:
+r/r conflict in state 999 on Y_COMMA:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1517,7 +1517,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN . Y_COMMA
   Will never shift token 'Y_COMMA' in this context
 ---
 
-r/r conflict in state 998 on Y_QUESTION:
+r/r conflict in state 999 on Y_QUESTION:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1531,7 +1531,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN . Y_QUESTION
   Will never shift token 'Y_QUESTION' in this context
 ---
 
-r/r conflict in state 998 on Y_COLON:
+r/r conflict in state 999 on Y_COLON:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1545,7 +1545,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN . Y_COLON
   Will never shift token 'Y_COLON' in this context
 ---
 
-r/r conflict in state 998 on Y_SEMI_COLON:
+r/r conflict in state 999 on Y_SEMI_COLON:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1559,7 +1559,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN . Y_SEMI_COL
   Will never shift token 'Y_SEMI_COLON' in this context
 ---
 
-r/r conflict in state 998 on Y_RIGHT_PAREN:
+r/r conflict in state 999 on Y_RIGHT_PAREN:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1573,7 +1573,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN . Y_RIGHT_PA
   Will never shift token 'Y_RIGHT_PAREN' in this context
 ---
 
-r/r conflict in state 998 on Y_RIGHT_BRACKET:
+r/r conflict in state 999 on Y_RIGHT_BRACKET:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1587,7 +1587,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN . Y_RIGHT_BR
   Will never shift token 'Y_RIGHT_BRACKET' in this context
 ---
 
-r/r conflict in state 998 on Y_RIGHT_BRACE:
+r/r conflict in state 999 on Y_RIGHT_BRACE:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1601,7 +1601,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN . Y_RIGHT_BR
   Will never shift token 'Y_RIGHT_BRACE' in this context
 ---
 
-r/r conflict in state 998 on Y_EQUAL:
+r/r conflict in state 999 on Y_EQUAL:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1615,7 +1615,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN . Y_EQUAL
   Will never shift token 'Y_EQUAL' in this context
 ---
 
-r/r conflict in state 998 on Y_EQ:
+r/r conflict in state 999 on Y_EQ:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1629,7 +1629,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN .
 Y_EQ Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 998 on Y_NE:
+r/r conflict in state 999 on Y_NE:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1643,7 +1643,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN .
 Y_NE Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 998 on Y_OR:
+r/r conflict in state 999 on Y_OR:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1657,7 +1657,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN .
 Y_OR Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 998 on Y_OR_EQUAL:
+r/r conflict in state 999 on Y_OR_EQUAL:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1671,7 +1671,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN . Y_OR_EQUAL
   Will never shift token 'Y_OR_EQUAL' in this context
 ---
 
-r/r conflict in state 998 on Y_OR_OR:
+r/r conflict in state 999 on Y_OR_OR:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1685,7 +1685,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN .
 Y_OR_OR Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 998 on Y_AND:
+r/r conflict in state 999 on Y_AND:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1699,7 +1699,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN .
 Y_AND Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 998 on Y_AND_EQUAL:
+r/r conflict in state 999 on Y_AND_EQUAL:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1713,7 +1713,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN . Y_AND_EQUA
   Will never shift token 'Y_AND_EQUAL' in this context
 ---
 
-r/r conflict in state 998 on Y_AND_AND:
+r/r conflict in state 999 on Y_AND_AND:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1727,7 +1727,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN .
 Y_AND_AND Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 998 on Y_XOR:
+r/r conflict in state 999 on Y_XOR:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1741,7 +1741,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN .
 Y_XOR Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 998 on Y_XOR_EQUAL:
+r/r conflict in state 999 on Y_XOR_EQUAL:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1755,7 +1755,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN . Y_XOR_EQUA
   Will never shift token 'Y_XOR_EQUAL' in this context
 ---
 
-r/r conflict in state 998 on Y_GT:
+r/r conflict in state 999 on Y_GT:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1769,7 +1769,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN .
 Y_GT Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 998 on Y_GE:
+r/r conflict in state 999 on Y_GE:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1783,7 +1783,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN .
 Y_GE Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 998 on Y_LT:
+r/r conflict in state 999 on Y_LT:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1797,7 +1797,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN .
 Y_LT Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 998 on Y_LE:
+r/r conflict in state 999 on Y_LE:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1811,7 +1811,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN .
 Y_LE Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 998 on Y_LSHIFT:
+r/r conflict in state 999 on Y_LSHIFT:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1825,7 +1825,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN .
 Y_LSHIFT Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 998 on Y_LSHIFT_EQUAL:
+r/r conflict in state 999 on Y_LSHIFT_EQUAL:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1839,7 +1839,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN . Y_LSHIFT_E
   Will never shift token 'Y_LSHIFT_EQUAL' in this context
 ---
 
-r/r conflict in state 998 on Y_RSHIFT:
+r/r conflict in state 999 on Y_RSHIFT:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1853,7 +1853,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN .
 Y_RSHIFT Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 998 on Y_RSHIFT_EQUAL:
+r/r conflict in state 999 on Y_RSHIFT_EQUAL:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1867,7 +1867,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN . Y_RSHIFT_E
   Will never shift token 'Y_RSHIFT_EQUAL' in this context
 ---
 
-r/r conflict in state 998 on Y_PLUS:
+r/r conflict in state 999 on Y_PLUS:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1881,7 +1881,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN .
 Y_PLUS Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 998 on Y_PLUS_EQUAL:
+r/r conflict in state 999 on Y_PLUS_EQUAL:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1895,7 +1895,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN . Y_PLUS_EQU
   Will never shift token 'Y_PLUS_EQUAL' in this context
 ---
 
-r/r conflict in state 998 on Y_MINUS:
+r/r conflict in state 999 on Y_MINUS:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1909,7 +1909,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN .
 Y_MINUS Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 998 on Y_MINUS_EQUAL:
+r/r conflict in state 999 on Y_MINUS_EQUAL:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1923,7 +1923,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN . Y_MINUS_EQ
   Will never shift token 'Y_MINUS_EQUAL' in this context
 ---
 
-r/r conflict in state 998 on Y_TIMES:
+r/r conflict in state 999 on Y_TIMES:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1937,7 +1937,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN .
 Y_TIMES Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 998 on Y_TIMES_EQUAL:
+r/r conflict in state 999 on Y_TIMES_EQUAL:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1951,7 +1951,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN . Y_TIMES_EQ
   Will never shift token 'Y_TIMES_EQUAL' in this context
 ---
 
-r/r conflict in state 998 on Y_DIV:
+r/r conflict in state 999 on Y_DIV:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1965,7 +1965,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN .
 Y_DIV Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 998 on Y_DIV_EQUAL:
+r/r conflict in state 999 on Y_DIV_EQUAL:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1979,7 +1979,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN . Y_DIV_EQUA
   Will never shift token 'Y_DIV_EQUAL' in this context
 ---
 
-r/r conflict in state 998 on Y_PERCENT:
+r/r conflict in state 999 on Y_PERCENT:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -1993,7 +1993,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN .
 Y_PERCENT Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 998 on Y_PERCENT_EQUAL:
+r/r conflict in state 999 on Y_PERCENT_EQUAL:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -2007,7 +2007,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN . Y_PERCENT_
   Will never shift token 'Y_PERCENT_EQUAL' in this context
 ---
 
-r/r conflict in state 998 on Y_DOT_DOT_DOT:
+r/r conflict in state 999 on Y_DOT_DOT_DOT:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -2021,7 +2021,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN . Y_DOT_DOT_
   Will never shift token 'Y_DOT_DOT_DOT' in this context
 ---
 
-r/r conflict in state 998 on Y_DOT_STAR:
+r/r conflict in state 999 on Y_DOT_STAR:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -2035,7 +2035,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN .
 Y_DOT_STAR Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 998 on Y_ARROW_STAR:
+r/r conflict in state 999 on Y_ARROW_STAR:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -2049,7 +2049,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN .
 Y_ARROW_STAR Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 998 on Y_SEG_OP:
+r/r conflict in state 999 on Y_SEG_OP:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -2063,7 +2063,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN .
 Y_SEG_OP Y_TYPENAME Y_SCOPED_TYPE_NAME Y_LEFT_PAREN 
 ---
 
-r/r conflict in state 998 on Y_DEFARG_END:
+r/r conflict in state 999 on Y_DEFARG_END:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -2077,7 +2077,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN .
 Y_DEFARG_END $eof 
 ---
 
-r/r conflict in state 998 on Y_GT_SPECIAL:
+r/r conflict in state 999 on Y_GT_SPECIAL:
 133 (085): new-initializer-opt <-
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -2091,7 +2091,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN . Y_GT_SPECI
   Will never shift token 'Y_GT_SPECIAL' in this context
 ---
 
-s/r conflict in state 998 on Y_LEFT_PAREN:
+s/r conflict in state 999 on Y_LEFT_PAREN:
 	shift to 853
 132 (084): new-type-id <- Y_LEFT_PAREN special-new-type-id Y_RIGHT_PAREN
 
@@ -2105,7 +2105,7 @@ Y_LEFT_PAREN Y_THROW Y_RIGHT_PAREN Y_LEFT_PAREN Y_INT Y_RIGHT_PAREN .
 Y_LEFT_PAREN Y_TYPENAME Y_SCOPED_TYPE_NAME 
 ---
 
-s/r conflict in state 1000 on Y_TIMES:
+s/r conflict in state 1001 on Y_TIMES:
 	shift to 859
 215 (0d7): partial-ptr-declarator <- nested-name-specifier Y_TEMPLATE_SCOPED_TIMES cv-qualifier-seq-opt
 
@@ -2119,7 +2119,7 @@ Y_TEMPLATE_NAME Y_LT Y_GT_SPECIAL Y_TEMPLATE_SCOPED_TIMES .
 Y_TIMES Y_DEFARG_END $eof 
 ---
 
-r/r conflict in state 1034 on Y_SEMI_COLON:
+r/r conflict in state 1035 on Y_SEMI_COLON:
 414 (19e): declarator-id <- nested-name-specifier Y_TEMPLATE_SCOPED_UNKNOWN_ID
  29 (01d): access-declaration <- nested-name-specifier Y_TEMPLATE_SCOPED_UNKNOWN_ID
 
@@ -2135,11 +2135,11 @@ Y_SEMI_COLON Y_TYPENAME Y_SCOPED_TYPE_NAME
 
 unit reduction states removed:             113
 unit reduction optimizations:             6131
-actions combined:                          131
-parser states:                             973
-# states (1 reduce only):                  442
+actions combined:                          132
+parser states:                             974
+# states (1 reduce only):                  443
 reduce/reduce conflicts:                   115
 shift/reduce conflicts:                     45
 number of rules not reduced:                 0
-bytes used in tables:                    53332
+bytes used in tables:                    53345
 table space utilization:                    46
