@@ -38,6 +38,7 @@
 #include <stddef.h>
 #include <ctype.h>
 #include "ppintnam.h"
+#include "conpool.h"
 #include "memmgr.h"
 #include "template.h"
 #include "class.h"
@@ -656,6 +657,27 @@ static void appendEncode32UInt( // CONCATENATE A BASE 32 TARGET UNSIGNED LONG
     appendStr( sbuf );
 }
 
+static void appendEncode64UInt(
+    unsigned_64 number )
+{
+    char sbuf[16];
+    char digits[16];
+    unsigned n;
+    char *p;
+
+    n = 0;
+    do {
+        digits[n++] = encode36_table[U64Low( number ) & 0x1f];
+        U64ShiftREq( &number, 5 );
+    } while( !U64isZero( number ) );
+    p = sbuf;
+    while( n != 0 ) {
+        *p++ = digits[--n];
+    }
+    *p = '\0';
+    appendStr( sbuf );
+}
+
 static void appendEncodeDelta(  // CONCATENATE A DELTA OPERATION
     target_offset_t offset )    // - the offset
 {
@@ -682,14 +704,29 @@ static void appendTemplateParm( // APPEND A TEMPLATE PARM
     char delim;
 
     if( SymIsConstantInt( sym ) ) {
-        val = sym->u.sval;
         appendChar( IN_TEMPARG_INT );
         delim = IN_TEMPARG_POSITIVE_INT;
-        if( val < 0 ) {
-            delim = IN_TEMPARG_NEGATIVE_INT;
-            val = -val;
+        if( sym->flags & SYMF_CONSTANT_INT64 ) {
+            unsigned_64 val64;
+
+            val64 = sym->u.pval->u.int64_constant;
+            if( (signed_32)U64High( val64 ) < 0 ) {
+                delim = IN_TEMPARG_NEGATIVE_INT;
+                U64NegEq( &val64 );
+            }
+            if( U64High( val64 ) == 0 ) {
+                appendEncode32UInt( U64Low( val64 ) );
+            } else {
+                appendEncode64UInt( val64 );
+            }
+        } else {
+            val = sym->u.sval;
+            if( val < 0 ) {
+                delim = IN_TEMPARG_NEGATIVE_INT;
+                val = -val;
+            }
+            appendEncode32UInt( val );
         }
-        appendEncode32UInt( val );
         appendChar( delim );
     } else if( SymIsTypedef( sym ) ) {
         appendChar( IN_TEMPARG_TYPE );
