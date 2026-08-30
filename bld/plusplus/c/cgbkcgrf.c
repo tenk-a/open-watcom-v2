@@ -419,10 +419,11 @@ static void addTypeSigRefs(     // ADD REFERENCES FOR TYPE SIGNATURE
 {
     TYPE_SIG *tsig;             // - type-signature for type
 
-    tsig = BeTypeSignature( type );
-    addAddrOf( cnode, tsig->dtor );
-    addAddrOf( cnode, tsig->default_ctor );
-    addAddrOf( cnode, tsig->copy_ctor );
+    for( tsig = BeTypeSignature( type ); tsig != NULL; tsig = tsig->base ) {
+        addAddrOf( cnode, tsig->dtor );
+        addAddrOf( cnode, tsig->default_ctor );
+        addAddrOf( cnode, tsig->copy_ctor );
+    }
 }
 
 
