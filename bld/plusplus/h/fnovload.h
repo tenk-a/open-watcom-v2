@@ -273,6 +273,7 @@ FNOV_RESULT OpOverloadedDiag(       // SELECT OVERLOADED OPERATOR
     SEARCH_RESULT *member,      // - member operators
     SEARCH_RESULT *nonmember,   // - non member operators
     SEARCH_RESULT *nonmember_namespace,   // - non member operators
+    SEARCH_RESULT *nonmember_namespace2,  // - non member operators
     SYMBOL stdops,              // - standard arithmetic operators
     arg_list *alist,            // - operands provided
     PTREE *ptlist,              // - parse tree nodes for operands
@@ -283,6 +284,7 @@ FNOV_RESULT OpOverloadedLimitDiag(       // SELECT OVERLOADED OPERATOR
     SEARCH_RESULT *member,      // - member operators
     SEARCH_RESULT *nonmember,   // - non member operators
     SEARCH_RESULT *nonmember_namespace,   // - non member operators
+    SEARCH_RESULT *nonmember_namespace2,  // - non member operators
     SYMBOL stdops,              // - standard arithmetic operators
     arg_list *alist,            // - operands provided
     PTREE *ptlist,              // - parse tree nodes for operands

@@ -1932,7 +1932,8 @@ SYMBOL sym, TYPE type, type_flag this_qualifier )
 }
 
 static FNOV_RESULT opOverloadedLimitExDiag( SYMBOL *resolved, SEARCH_RESULT *member,
-    SEARCH_RESULT *nonmember, SEARCH_RESULT *namesp, SYMBOL stdops, arg_list *alist,
+    SEARCH_RESULT *nonmember, SEARCH_RESULT *namesp, SEARCH_RESULT *namesp2,
+    SYMBOL stdops, arg_list *alist,
     PTREE *ptlist, bool scalar_convert, FNOV_CONTROL control, FNOV_DIAG *fnov_diag )
 /**********************************************************************************/
 // find overloaded operator from member, nonmember and stdops for alist specified
@@ -1983,6 +1984,16 @@ static FNOV_RESULT opOverloadedLimitExDiag( SYMBOL *resolved, SEARCH_RESULT *mem
                                        , nonmember->region );
         }
     }
+    if( namesp2 != NULL ) {
+        if( namesp2->region != NULL ) {
+            buildOverloadListFromRegion( FNC_DEFAULT
+                                       , &info
+                                       , namesp2->region );
+        } else {
+            sym = namesp2->sym_name->name_syms;
+            buildOverloadListFromSym( FNC_DEFAULT, &info, sym );
+        }
+    }
     if( namesp != NULL ) {
         if( namesp->region != NULL ) {
             // namespaces
@@ -2010,26 +2021,28 @@ static FNOV_RESULT opOverloadedLimitExDiag( SYMBOL *resolved, SEARCH_RESULT *mem
 }
 
 FNOV_RESULT OpOverloadedLimitDiag( SYMBOL *resolved, SEARCH_RESULT *member,
-    SEARCH_RESULT *nonmember,  SEARCH_RESULT *namesp, SYMBOL stdops, arg_list *alist, PTREE *ptlist,
+    SEARCH_RESULT *nonmember,  SEARCH_RESULT *namesp, SEARCH_RESULT *namesp2,
+    SYMBOL stdops, arg_list *alist, PTREE *ptlist,
     FNOV_CONTROL control, FNOV_DIAG *fnov_diag )
 /****************************************************************/
 // find overloaded operator from member, nonmember and stdops for alist specified
 // return FNOV_RESULT same as FuncOverloaded
 // result points at the symbol chosen, if non-ambiguous
 {
-    return opOverloadedLimitExDiag( resolved, member, nonmember, namesp, stdops,
+    return opOverloadedLimitExDiag( resolved, member, nonmember, namesp, namesp2, stdops,
                 alist, ptlist, false, control, fnov_diag );
 }
 
 FNOV_RESULT OpOverloadedDiag( SYMBOL *resolved, SEARCH_RESULT *member,
-    SEARCH_RESULT *nonmember, SEARCH_RESULT *namesp, SYMBOL stdops, arg_list *alist, PTREE *ptlist,
+    SEARCH_RESULT *nonmember, SEARCH_RESULT *namesp, SEARCH_RESULT *namesp2,
+    SYMBOL stdops, arg_list *alist, PTREE *ptlist,
     FNOV_DIAG *fnov_diag )
 /****************************************************************/
 // find overloaded operator from member, nonmember and stdops for alist specified
 // return FNOV_RESULT same as FuncOverloaded
 // result points at the symbol chosen, if non-ambiguous
 {
-    return opOverloadedLimitExDiag( resolved, member, nonmember, namesp, stdops,
+    return opOverloadedLimitExDiag( resolved, member, nonmember, namesp, namesp2, stdops,
         alist, ptlist, false, FNC_DEFAULT, fnov_diag );
 }
 

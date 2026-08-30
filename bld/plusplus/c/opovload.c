@@ -150,6 +150,7 @@ typedef struct {                            // OLINF -- overload information
     SEARCH_RESULT *result_mem;              // - search result (member)
     SEARCH_RESULT *result_nonmem;           // - search result (non-member)
     SEARCH_RESULT *result_nonmem_namespace; // - search result (non-member)
+    SEARCH_RESULT *result_nonmem_namespace2;// - search result (non-member)
     OP_MASK     mask;                       // - mask for operator
     PTO_FLAG    flags;                      // - flags for operand
     unsigned    scalar_overloadable : 1;    // - true ==> scalar overloadable
@@ -358,6 +359,7 @@ static void scalarOperators(    // FIND SYMBOLS FOR SCALAR OPERATORS
     olinf->result_mem = NULL;
     olinf->result_nonmem = NULL;
     olinf->result_nonmem_namespace = NULL;
+    olinf->result_nonmem_namespace2 = NULL;
     right = NULL;
     if( olinf->flags & PTO_BINARY ) {
         if( (olinf->mask & OPM_LT) == 0 ) {
@@ -541,19 +543,22 @@ static PTREE transform_naked(   // TRANSFORM TO CALL TO NON-MEMBER FUNCTION
         param = NodeArgument( param, NodeZero() );
     }
     result = NULL;
-    if( olinf->result_nonmem != NULL ) {
-        if( olinf->result_nonmem_namespace == NULL ) {
-            result = olinf->result_nonmem;
-        } else {
-            // both non-null
-            if( symInResult( fun, olinf->result_nonmem ) ) {
-                result = olinf->result_nonmem;
-                ScopeFreeResult( olinf->result_nonmem_namespace );
-            } else {
-                result = olinf->result_nonmem_namespace;
-                ScopeFreeResult( olinf->result_nonmem );
-            }
-        }
+    if( olinf->result_nonmem != NULL && symInResult( fun, olinf->result_nonmem ) ) {
+        result = olinf->result_nonmem;
+        ScopeFreeResult( olinf->result_nonmem_namespace );
+        ScopeFreeResult( olinf->result_nonmem_namespace2 );
+    } else if( olinf->result_nonmem_namespace != NULL
+            && symInResult( fun, olinf->result_nonmem_namespace ) ) {
+        result = olinf->result_nonmem_namespace;
+        ScopeFreeResult( olinf->result_nonmem );
+        ScopeFreeResult( olinf->result_nonmem_namespace2 );
+    } else if( olinf->result_nonmem_namespace2 != NULL ) {
+        result = olinf->result_nonmem_namespace2;
+        ScopeFreeResult( olinf->result_nonmem );
+        ScopeFreeResult( olinf->result_nonmem_namespace );
+    } else if( olinf->result_nonmem != NULL ) {
+        result = olinf->result_nonmem;
+        ScopeFreeResult( olinf->result_nonmem_namespace );
     } else {
         result = olinf->result_nonmem_namespace;
     }
@@ -642,6 +647,7 @@ static PTREE resolve_symbols(   // RESOLVE MULTIPLE OVERLOAD DEFINITIONS
 
         ScopeFreeResult( olinf->result_nonmem );
         ScopeFreeResult( olinf->result_nonmem_namespace );
+        ScopeFreeResult( olinf->result_nonmem_namespace2 );
         return( olinf->expr );
     }
     alist = AllocArgListTemp( 2 );
@@ -679,6 +685,7 @@ static PTREE resolve_symbols(   // RESOLVE MULTIPLE OVERLOAD DEFINITIONS
                         , olinf->result_mem
                         , olinf->result_nonmem
                         , olinf->result_nonmem_namespace
+                        , olinf->result_nonmem_namespace2
                         , olinf->scalars
                         , alist
                         , ptlist
@@ -720,6 +727,7 @@ static PTREE resolve_symbols(   // RESOLVE MULTIPLE OVERLOAD DEFINITIONS
                                 , olinf->result_mem
                                 , olinf->result_nonmem
                                 , olinf->result_nonmem_namespace
+                                , olinf->result_nonmem_namespace2
                                 , olinf->scalars
                                 , alist
                                 , ptlist
@@ -746,6 +754,7 @@ static PTREE resolve_symbols(   // RESOLVE MULTIPLE OVERLOAD DEFINITIONS
                                 , olinf->result_mem
                                 , olinf->result_nonmem
                                 , olinf->result_nonmem_namespace
+                                , olinf->result_nonmem_namespace2
                                 , olinf->scalars
                                 , alist
                                 , ptlist
@@ -791,6 +800,7 @@ static PTREE resolve_symbols(   // RESOLVE MULTIPLE OVERLOAD DEFINITIONS
             ScopeFreeResult( olinf->result_mem );
             ScopeFreeResult( olinf->result_nonmem );
             ScopeFreeResult( olinf->result_nonmem_namespace );
+            ScopeFreeResult( olinf->result_nonmem_namespace2 );
             break;
         }
       } /* fall through */
@@ -806,12 +816,14 @@ static PTREE resolve_symbols(   // RESOLVE MULTIPLE OVERLOAD DEFINITIONS
             }
             ScopeFreeResult( olinf->result_nonmem );
             ScopeFreeResult( olinf->result_nonmem_namespace );
+            ScopeFreeResult( olinf->result_nonmem_namespace2 );
         } else if( fun->name == NULL ) {
             ExtraRptIncrementCtr( ctrResolveScalar );
             olinf->expr = transform_conversions( olinf, fun );
             ScopeFreeResult( olinf->result_mem );
             ScopeFreeResult( olinf->result_nonmem );
             ScopeFreeResult( olinf->result_nonmem_namespace );
+            ScopeFreeResult( olinf->result_nonmem_namespace2 );
         } else {
             ExtraRptIncrementCtr( ctrResolveNaked );
             olinf->expr = transform_naked( olinf, fun );
@@ -823,6 +835,7 @@ static PTREE resolve_symbols(   // RESOLVE MULTIPLE OVERLOAD DEFINITIONS
         ScopeFreeResult( olinf->result_mem );
         ScopeFreeResult( olinf->result_nonmem );
         ScopeFreeResult( olinf->result_nonmem_namespace );
+        ScopeFreeResult( olinf->result_nonmem_namespace2 );
         break;
     }
     if( zero_node != NULL ) {
@@ -832,14 +845,12 @@ static PTREE resolve_symbols(   // RESOLVE MULTIPLE OVERLOAD DEFINITIONS
     return( olinf->expr );
 }
 
-static SCOPE nsExtract( OLINF *inf )
+static SCOPE nsScopeOfType( TYPE user_type )
 {
-    TYPE user_type;
     SCOPE scope;
 
-    user_type = inf->left.user_type;
     if( user_type == NULL ) {
-        user_type = inf->right.user_type;
+        return( NULL );
     }
     if( user_type->id == TYP_CLASS ) {
         scope = user_type->u.c.scope;
@@ -849,6 +860,28 @@ static SCOPE nsExtract( OLINF *inf )
     }
     scope = ScopeEnclosingId( scope, SCOPE_FILE );
     if( scope == GetFileScope() ) {
+        scope = NULL;
+    }
+    return( scope );
+}
+
+static SCOPE nsExtract( OLINF *inf )
+{
+    SCOPE scope;
+
+    scope = nsScopeOfType( inf->left.user_type );
+    if( scope == NULL ) {
+        scope = nsScopeOfType( inf->right.user_type );
+    }
+    return( scope );
+}
+
+static SCOPE nsExtractOther( OLINF *inf, SCOPE first )
+{
+    SCOPE scope;
+
+    scope = nsScopeOfType( inf->right.user_type );
+    if( scope == first ) {
         scope = NULL;
     }
     return( scope );
@@ -886,6 +919,10 @@ PTREE OverloadOperator(         // HANDLE OPERATOR OVERLOADING, IF REQ'D
                     if( scope != NULL ) {
                         oli.result_nonmem_namespace = ScopeContainsNaked( scope, ov_fun_name );
                     }
+                    scope = nsExtractOther( &oli, scope );
+                    if( scope != NULL ) {
+                        oli.result_nonmem_namespace2 = ScopeContainsNaked( scope, ov_fun_name );
+                    }
                 }
             } else {
                 scope = TypeScope( type );
@@ -900,11 +937,16 @@ PTREE OverloadOperator(         // HANDLE OPERATOR OVERLOADING, IF REQ'D
                     if( enclosing != NULL ) {
                         oli.result_nonmem_namespace = ScopeContainsNaked( enclosing, ov_fun_name );
                     }
+                    enclosing = nsExtractOther( &oli, enclosing );
+                    if( enclosing != NULL ) {
+                        oli.result_nonmem_namespace2 = ScopeContainsNaked( enclosing, ov_fun_name );
+                    }
                 }
             }
             if( oli.result_mem == NULL
              && oli.result_nonmem == NULL
-             && oli.result_nonmem_namespace == NULL ) {
+             && oli.result_nonmem_namespace == NULL
+             && oli.result_nonmem_namespace2 == NULL ) {
                 if( oli.scalars == NULL )
                     break;
                 if( ! oli.have_class_type ) {
