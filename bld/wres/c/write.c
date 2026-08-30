@@ -247,6 +247,7 @@ bool ResWriteStringLen( const char *str, size_t numchars, bool use_unicode, bool
     error = false;
     if( with_len ) {
         if( use_unicode ) {
+            numchars = size / 2;
             error = ResWriteUint16( fp, numchars );
         } else {
             numchars = size;
