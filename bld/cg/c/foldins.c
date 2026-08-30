@@ -185,7 +185,7 @@ static  instruction *StraightLine( instruction *ins, tn fold, bool is_true )
         return( NULL );
     if( result->c.const_type != CONS_ABSOLUTE )
         return( NULL );
-    if( result->c.lo.u.int_value == 0 )
+    if( CFTest( result->c.u.cfval ) == 0 )
         is_true = !is_true;
     if( is_true ) {
         _SetBlockIndex( ins, _TrueIndex(ins), _TrueIndex(ins) );
