@@ -1854,6 +1854,22 @@ static PTREE templateParmSimpleEnough( TYPE arg_type, PTREE parm )
     return( parm );
 }
 
+static bool nodeHasUnboundSym( PTREE parm )
+{
+    if( parm == NULL ) {
+        return( false );
+    }
+    switch( parm->op ) {
+    case PT_SYMBOL:
+        return( parm->u.symcg.symbol->id == SYMC_NULL );
+    case PT_UNARY:
+    case PT_BINARY:
+        return( nodeHasUnboundSym( parm->u.subtree[0] )
+             || nodeHasUnboundSym( parm->u.subtree[1] ) );
+    }
+    return( false );
+}
+
 static bool suitableForIntegralParm( PTREE parm )
 {
     switch( parm->op ) {
@@ -1882,6 +1898,9 @@ static PTREE processIndividualParm( TYPE arg_type, PTREE parm )
         PTreeErrorExpr( parm, ERR_INVALID_TEMPLATE_PARM );
     }
     if( parm->op == PT_ERROR ) {
+        return( parm );
+    }
+    if( nodeHasUnboundSym( parm ) ) {
         return( parm );
     }
     parm = CastImplicit( parm, arg_type, CNV_FUNC_ARG, &diagTempParm );
@@ -2055,10 +2074,8 @@ static PTREE processClassTemplateParms( TEMPLATE_INFO *tinfo, PTREE parms, bool 
                     }
                     type = type->of;
                 }
-            } else if( parm->op == PT_SYMBOL ) {
-                if( parm->u.symcg.symbol->id == SYMC_NULL ) {
-                    *is_generic = true;
-                }
+            } else if( nodeHasUnboundSym( parm ) ) {
+                *is_generic = true;
             }
 
             if( ! inside_decl_scope ) {
