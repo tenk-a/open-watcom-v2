@@ -3140,7 +3140,7 @@ template-argument
             SYMBOL sym = $1->u.symcg.symbol;
             if( SymIsConstantInt( sym ) ) {
                 PTreeFreeSubtrees( $1 );
-                $1 = PTreeIntConstant( sym->u.sval, TYP_SINT );
+                $1 = NodeFromConstSym( sym );
             }
         }
         $$ = $1;
