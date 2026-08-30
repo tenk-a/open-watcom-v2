@@ -2411,7 +2411,8 @@ PTREE CastStatic                // STATIC_CAST< TYPE >( EXPR )
         }
         break;
     }
-    return( doCastResult( &ctl, result ) );
+    ctl.expr = doCastResult( &ctl, result );
+    return( forceToDestination( &ctl ) );
 }
 
 
