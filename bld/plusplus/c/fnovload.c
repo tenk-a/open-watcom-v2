@@ -834,6 +834,54 @@ static OV_RESULT WP13332(
     return( OV_CMP_SAME );
 }
 
+static OV_RESULT compareCvQualifiers( TYPE t1, TYPE t2 )
+/******************************************************/
+{
+    OV_RESULT   better;
+    type_flag   f1;
+    type_flag   f2;
+    void        *b1;
+    void        *b2;
+
+    better = OV_CMP_SAME;
+    for( ;; ) {
+        t1 = TypeModExtract( t1, &f1, &b1, TC1_NOT_ENUM_CHAR );
+        t2 = TypeModExtract( t2, &f2, &b2, TC1_NOT_ENUM_CHAR );
+        f1 &= TF1_CONST | TF1_VOLATILE;
+        f2 &= TF1_CONST | TF1_VOLATILE;
+        if( f1 != f2 ) {
+            if( (f1 & ~f2) == 0 ) {
+                if( better == OV_CMP_BETTER_SECOND ) {
+                    return( OV_CMP_SAME );
+                }
+                better = OV_CMP_BETTER_FIRST;
+            } else if( (f2 & ~f1) == 0 ) {
+                if( better == OV_CMP_BETTER_FIRST ) {
+                    return( OV_CMP_SAME );
+                }
+                better = OV_CMP_BETTER_SECOND;
+            } else {
+                return( OV_CMP_SAME );
+            }
+        }
+        if( t1 == NULL || t2 == NULL ) {
+            return( OV_CMP_SAME );
+        }
+        if( t1->id == TYP_POINTER && t2->id == TYP_POINTER
+         && ( (t1->flag ^ t2->flag) & TF1_REFERENCE ) == 0 ) {
+            t1 = t1->of;
+            t2 = t2->of;
+            continue;
+        }
+        if( t1 != t2
+         && ! TypeCompareExclude( t1, t2, TC1_NOT_ENUM_CHAR ) ) {
+            return( OV_CMP_SAME );
+        }
+        break;
+    }
+    return( better );
+}
+
 static OV_RESULT compareScalar( FNOV_SCALAR *first, TYPE *first_type,
  FNOV_SCALAR *second, TYPE *second_type, bool isUDC, FNOV_CONTROL control )
 /*************************************************************************/
@@ -864,6 +912,10 @@ static OV_RESULT compareScalar( FNOV_SCALAR *first, TYPE *first_type,
             // this is for full implementation of WP13332
             retn = WP13332( first_type, second_type, retn );
         }
+    } else if( first->trivial != 0
+            && first_type != NULL
+            && second_type != NULL ) {
+        retn = compareCvQualifiers( *first_type, *second_type );
     } else {
         retn = OV_CMP_SAME;
     }
