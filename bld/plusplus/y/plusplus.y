@@ -3472,7 +3472,8 @@ brace-start
 typename-special
     : typename-special-init Y_TYPENAME
     {
-        if( ! ScopeType( GetCurrScope(), SCOPE_TEMPLATE_DECL )
+        if( ScopeEnclosingId( GetCurrScope(), SCOPE_TEMPLATE_DECL ) == NULL
+         && ScopeEnclosingId( GetCurrScope(), SCOPE_TEMPLATE_PARM ) == NULL
          && ! IsTemplateInstantiationActive() ) {
             SetErrLoc( &yylp[2] );
             CErr1( ERR_TYPENAME_OUTSIDE_TEMPLATE );
