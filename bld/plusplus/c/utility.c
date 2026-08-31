@@ -138,9 +138,9 @@ double SafeAtof( char *p )
     r = atof( p );
     if( errno ) {
         if( r == 0 && errno == ERANGE ) {
-            CErr1( ERR_FLOATING_CONSTANT_UNDERFLOW );
+            CErr1( WARN_FLOATING_CONSTANT_UNDERFLOW );
         } else {
-            CErr1( ERR_FLOATING_CONSTANT_OVERFLOW );
+            CErr1( WARN_FLOATING_CONSTANT_OVERFLOW );
         }
     }
     return( r );

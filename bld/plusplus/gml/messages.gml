@@ -2293,18 +2293,20 @@ The exception declaration contains too many declarators (i.e., pointer,
 array, and function types).  Break up the declaration into a series
 of typedefs ending in a final declaration.
 
-:MSGSYM. ERR_FLOATING_CONSTANT_OVERFLOW
+:MSGSYM. WARN_FLOATING_CONSTANT_OVERFLOW
 :MSGTXT. floating-point constant too large to represent
 :MSGJTXT. 浮動小数点定数が大きすぎます
+:WARNING. 1
 The Open Watcom C++ compiler cannot represent the floating-point
 constant because the magnitude of the positive exponent is too large.
 :errbad.
 float f = 1.2e78965;
 :eerrbad.
 
-:MSGSYM. ERR_FLOATING_CONSTANT_UNDERFLOW
+:MSGSYM. WARN_FLOATING_CONSTANT_UNDERFLOW
 :MSGTXT. floating-point constant too small to represent
 :MSGJTXT. 浮動小数点定数が小さすぎます
+:WARNING. 1
 The Open Watcom C++ compiler cannot represent the floating-point
 constant because the magnitude of the negative exponent is too large.
 :errbad.

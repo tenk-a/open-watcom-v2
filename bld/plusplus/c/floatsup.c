@@ -60,12 +60,10 @@ static float_handle makeOK( float_handle f )
 /******************************************/
 {
     if( CFExp( f ) > 0 ) {
-        CErr1( ERR_FLOATING_CONSTANT_OVERFLOW );
+        CErr1( WARN_FLOATING_CONSTANT_OVERFLOW );
     } else {
-        CErr1( ERR_FLOATING_CONSTANT_UNDERFLOW );
+        CErr1( WARN_FLOATING_CONSTANT_UNDERFLOW );
     }
-    CFFree( &cxxh, f );
-    f = CFCnvUF( &cxxh, 1 );
     return( f );
 }
 
