@@ -797,6 +797,13 @@ static PTREE doBinaryCopy(      // DO A BINARY COPY
     return( NodeCopyClassObject( tgt, src ) );
 }
 
+PTREE ClassBinaryCopy(
+    PTREE tgt,
+    PTREE src )
+{
+    return( doBinaryCopy( tgt, src ) );
+}
+
 static PTREE doClassAssign(     // ASSIGN TO CLASS OBJECT
     PTREE expr,                 // - expression ( "=" at top )
     SCOPE access )              // - derived access scope
@@ -1685,6 +1692,9 @@ static PTREE ctorPrologueInit(  // GENERATE INITIALIZATION FOR CTOR PROLOGUE
         }
         if( options & CI_VIRTUAL ) {
             effect_flags |= EFFECT_VIRTUAL;
+        }
+        if( ( options & CI_MEM_INIT ) && init_expr == NULL ) {
+            effect_flags |= EFFECT_VALUE_INIT;
         }
         stmt = EffectCtor( init_expr
                          , ctor

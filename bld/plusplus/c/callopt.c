@@ -44,10 +44,26 @@ CALL_OPT AnalyseCallOpts        // ANALYSE CALL OPTIMIZATIONS
 {
     CALL_OPT retn;              // - type of return
     PTREE right;                // - bare source operand
+    PTREE scan;
+    bool comma_seen;
 
+    comma_seen = false;
+    for( scan = src; ; ) {
+        if( NodeIsBinaryOp( scan, CO_CONVERT )
+         || NodeIsBinaryOp( scan, CO_DTOR ) ) {
+            scan = scan->u.subtree[1];
+        } else if( NodeIsBinaryOp( scan, CO_COMMA ) ) {
+            comma_seen = true;
+            scan = scan->u.subtree[1];
+        } else {
+            break;
+        }
+    }
     right = *NodeReturnSrc( &src, a_dtor );
     *a_right = right;
-    if( type == ClassTypeForType( right->type ) ) {
+    if( comma_seen ) {
+        retn = CALL_OPT_NONE;
+    } else if( type == ClassTypeForType( right->type ) ) {
         if( NodeCallsCtor( right ) ) {
             retn = CALL_OPT_CTOR;
         } else if( NodeIsBinaryOp( right, CO_CALL_EXEC )

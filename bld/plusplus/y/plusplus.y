@@ -1051,7 +1051,7 @@ new-initializer-opt
 
 new-initializer
     : Y_LEFT_PAREN Y_RIGHT_PAREN
-    { $$ = NULL; } /* ARM p.61 '()' is syntactic convenience */
+    { $$ = PTreeBinary( CO_LIST, NULL, NULL ); }
     | Y_LEFT_PAREN expression-list Y_RIGHT_PAREN
     { $$ = $2; }
     ;

@@ -843,11 +843,23 @@ PTREE MakeNewExpr( PTREE gbl, PTREE placement, DECL_INFO *dinfo, PTREE init )
     CGOP new_op;
     TYPE type;
 
+    bool value_init;
+
     new_op = CO_NEW;
     if( gbl != NULL ) {
         if( gbl->u.subtree[0] != NULL ) {
             new_op = CO_NEW_G;
         }
+    }
+    value_init = false;
+    if( init != NULL
+     && init->op == PT_BINARY
+     && init->cgop == CO_LIST
+     && init->u.subtree[0] == NULL
+     && init->u.subtree[1] == NULL ) {
+        PTreeFree( init );
+        init = NULL;
+        value_init = true;
     }
     nelem_expr = dinfo->defarg_expr;
     if( nelem_expr != NULL ) {
@@ -864,6 +876,9 @@ PTREE MakeNewExpr( PTREE gbl, PTREE placement, DECL_INFO *dinfo, PTREE init )
         new_parms2 = PTreeBinary( CO_NEW_PARMS2, nelem_expr, init );
         new_parms1 = PTreeBinary( CO_NEW_PARMS1, placement, new_parms2 );
         new_expr = PTreeBinary( new_op, new_type, new_parms1 );
+        if( value_init ) {
+            new_expr->flags |= PTF_NEW_VALUE_INIT;
+        }
     }
     return( new_expr );
 }

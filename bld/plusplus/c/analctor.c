@@ -479,6 +479,25 @@ static PTREE bareArg(           // STRIP LIST NODE FROM ARGUMENT
 }
 
 
+static PTREE zeroFillObject(
+    PTREE tgt,
+    TYPE type )
+{
+    TEMP_TYPE old_class;
+    SYMBOL zero_sym;
+
+    old_class = TemporaryClass( TEMP_TYPE_STATIC );
+    zero_sym = TemporaryAlloc( type );
+    TemporaryClass( old_class );
+    if( NULL != PointerTypeEquivalent( tgt->type ) ) {
+        tgt = NodeUnary( CO_INDIRECT, tgt );
+        tgt->type = type;
+        tgt->flags |= PTF_LVALUE;
+    }
+    return( ClassBinaryCopy( tgt, MakeNodeSymbol( zero_sym ) ) );
+}
+
+
 PTREE EffectCtor(               // EFFECT A CONSTRUCTION
     PTREE initial,              // - initialization list
     SYMBOL ctor,                // - constructor
@@ -553,19 +572,41 @@ PTREE EffectCtor(               // EFFECT A CONSTRUCTION
         break;
     case TYP_CLASS :
         if( ctor == NULL ) {
-            node = ClassDefaultCopy( node_this, bareArg( initial ) );
+            if( initial == NULL && node_this != NULL ) {
+                TEMP_TYPE old_class;
+                SYMBOL zero_sym;
+
+                old_class = TemporaryClass( TEMP_TYPE_STATIC );
+                zero_sym = TemporaryAlloc( base_type );
+                TemporaryClass( old_class );
+                node = ClassDefaultCopy( node_this, MakeNodeSymbol( zero_sym ) );
+            } else {
+                node = ClassDefaultCopy( node_this, bareArg( initial ) );
+            }
         } else {
             bool check_dtoring;     // - true ==> need to check DTORing
             TYPE this_type;         // - type of this arg
             CALL_OPT opt;           // - type of optimization
             PTREE bare;             // - bare source operand
             PTREE co_dtor;          // - CO_DTOR operand
+            PTREE zero_init;
             if( node_this == NULL ) {
                 node_this = NodeTemporary( base_type );
                 node_this = PTreeSetLocn( node_this, err_locn );
                 check_dtoring = true;
             } else {
                 check_dtoring = false;
+            }
+            zero_init = NULL;
+            if( initial == NULL
+             && ( control & EFFECT_VALUE_INIT )
+             && !base_type->u.c.info->has_ctor
+             && ( ( control & EFFECT_EXACT ) || !TypeHasVirtualBases( base_type ) ) ) {
+                PTREE ctor_this;
+
+                ctor_this = NodeDupExpr( &node_this );
+                zero_init = zeroFillObject( node_this, base_type );
+                node_this = ctor_this;
             }
             if( initial != NULL
              && initial->u.subtree[0] == NULL
@@ -619,6 +660,10 @@ PTREE EffectCtor(               // EFFECT A CONSTRUCTION
                                               , ( control & EFFECT_EXACT ) != 0 )
                                           , NULL );
                 }
+                if( zero_init != NULL && node->op != PT_ERROR ) {
+                    node = NodeComma( zero_init, node );
+                    zero_init = NULL;
+                }
             } else {
                 node = CopyOptimize( bare
                                    , initial
@@ -626,6 +671,9 @@ PTREE EffectCtor(               // EFFECT A CONSTRUCTION
                                    , co_dtor
                                    , opt );
                 control &= ~ EFFECT_CTOR_DECOR;
+            }
+            if( zero_init != NULL ) {
+                NodeFreeDupedExpr( zero_init );
             }
             if( node->op == PT_ERROR )
                 break;

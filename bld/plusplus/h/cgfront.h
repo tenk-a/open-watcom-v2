@@ -137,6 +137,7 @@ enum                            // control bits for EffectCtor
 ,   EFFECT_DECOR_SCOPE  = 0x20  // - add scope decoration
 ,   EFFECT_DECOR_TEMP   = 0x40  // - add temporary decoration
 ,   EFFECT_VIRTUAL      = 0x80  // - is a virtual base
+,   EFFECT_VALUE_INIT   = 0x100
 ,   EFFECT_NULL         = 0x00
 
 ,   EFFECT_CTOR_DECOR   =       // - add decoration
@@ -560,6 +561,10 @@ bool ClassAccessDefaultCopy(    // CHECK ACCESS TO DEFAULT COPY CTOR
 ;
 PTREE ClassAssign(              // ASSIGNMENT TO CLASS OBJECT
     PTREE expr )                // - expression ( "=" at top )
+;
+PTREE ClassBinaryCopy(
+    PTREE tgt,
+    PTREE src )
 ;
 unsigned ClassConvert(          // CONVERT FROM/TO CLASS OBJECT
     PTREE *a_expr )             // - addr[ expression ( "=" at top ) ]

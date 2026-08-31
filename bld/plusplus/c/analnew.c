@@ -368,6 +368,7 @@ PTREE AnalyseNew(               // ANALYSE A "NEW" OPERATOR (WITH OVERLOADING)
     PTREE dup;                  // - duplicated node
     PTREE placement;            // - placement arguments
     PTREE initial;              // - initialization arguments
+    bool value_init;            // - true ==> "()" initializer
     PTREE array_number;         // - number of array arguments
     TYPE base_type;             // - base type of element
     TYPE class_type;            // - != NULL if base_type is a class
@@ -414,6 +415,7 @@ PTREE AnalyseNew(               // ANALYSE A "NEW" OPERATOR (WITH OVERLOADING)
     new_parms2 = new_parms1->u.subtree[1];
     initial = new_parms2->u.subtree[1];
     new_parms2->u.subtree[1] = NULL;
+    value_init = ( (expr->flags & PTF_NEW_VALUE_INIT) != 0 );
     array_number = new_parms2->u.subtree[0];
     new_parms2->u.subtree[0] = NULL;
     cgop = expr->cgop;
@@ -613,7 +615,7 @@ PTREE AnalyseNew(               // ANALYSE A "NEW" OPERATOR (WITH OVERLOADING)
         }
     } else {
         ScopeFreeResult( result_dlt );
-        if( initial != NULL || sym_ctor != NULL ) {
+        if( initial != NULL || sym_ctor != NULL || value_init ) {
             dup = node;
             node = NodeDupExpr( &dup );
 #if 0
@@ -630,7 +632,8 @@ PTREE AnalyseNew(               // ANALYSE A "NEW" OPERATOR (WITH OVERLOADING)
                              , base_type
                              , dup
                              , &err_locn
-                             , EFFECT_EXACT | EFFECT_VALUE_THIS );
+                             , EFFECT_EXACT | EFFECT_VALUE_THIS
+                               | ( value_init ? EFFECT_VALUE_INIT : 0 ) );
             if( expr->op == PT_ERROR ) {
                 NodeFreeDupedExpr( node );
                 node = expr;

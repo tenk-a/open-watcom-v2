@@ -1827,7 +1827,7 @@ static PTREE generateCtor(      // GENERATE A CTOR CALL
                      , object_type
                      , node_this
                      , &ctor_node->locn
-                     , EFFECT_EXACT | EFFECT_DECOR_TEMP );
+                     , EFFECT_EXACT | EFFECT_DECOR_TEMP | EFFECT_VALUE_INIT );
     PTreeFree( ctor_node );
     return( retn );
 }
