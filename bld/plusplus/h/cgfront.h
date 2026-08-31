@@ -1358,6 +1358,8 @@ TOKEN_LOCN SrcPosnEmitCurrent(  // EMIT LINE NO. FOR CURRENT POSITION
 unsigned StaticInitFuncBeg(     // START INITIALIZATION OF STATIC IN FUNCTION
     void )
 ;
+CGLABEL ComdatDataInitBeg(      // START ONCE-ONLY INITIALIZATION OF COMDAT DATA
+    SYMBOL data_sym );
 void StaticInitFuncEnd(         // END INITIALIZATION OF STATIC IN FUNCTION
     unsigned init_label )       // - label #
 ;

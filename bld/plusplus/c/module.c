@@ -164,6 +164,38 @@ void StaticInitFuncEnd(         // END INITIALIZATION OF STATIC IN FUNCTION
 }
 
 
+CGLABEL ComdatDataInitBeg(      // START ONCE-ONLY INITIALIZATION OF COMDAT DATA
+    SYMBOL data_sym )           // - data symbol being initialized
+{
+    SYMBOL guard;               // - once-only flag for the data symbol
+    CGLABEL init_label;         // - label #
+    TYPE type;                  // - type for the flag
+
+    type = MakeModifiedType( GetBasicType( TYP_UCHAR ), TF1_COMMON );
+    guard = SymCreateFileScope( type
+                              , SYMC_PUBLIC
+                              , SYMF_REFERENCED
+                              , CppOnceOnlyDataName( data_sym ) );
+    CgSegIdData( guard, SI_ALL_ZERO );
+    DgSymbol( guard );
+    CgFrontSymbol( guard );
+    CgSetType( GetBasicType( TYP_UCHAR ) );
+    CgFrontCodeUint( IC_OPR_UNARY, CO_FETCH );
+    CgFrontCodeUint( IC_LEAF_CONST_INT, 1 );
+    CgFrontCodeUint( IC_OPR_BINARY, CO_AND );
+    CgFrontCodeUint( IC_LEAF_CONST_INT, 0 );
+    CgFrontCodeUint( IC_OPR_BINARY, CO_NE );
+    init_label = CgFrontLabelCs();
+    CgFrontGotoNear( IC_LABEL_CS, O_IF_TRUE, init_label );
+    CgFrontSymbol( guard );
+    CgSetType( GetBasicType( TYP_UCHAR ) );
+    CgFrontCodeUint( IC_LEAF_CONST_INT, 1 );
+    CgFrontCodeUint( IC_OPR_BINARY, CO_OR_EQUAL );
+    CgFrontCode( IC_EXPR_DONE );
+    return( init_label );
+}
+
+
 static SCOPE moduleInitSave(     // SAVE ENVIRONMENT BEFORE MOD-INIT.
     void )
 {

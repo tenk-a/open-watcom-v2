@@ -110,6 +110,8 @@ NAME CppSpecialName(            // CREATE NAME OF SPECIAL INTERNAL ID
 NAME CppStaticInitName(         // CREATE NAME FOR INITIALIZING AUTO AGGREGATES
     SYMBOL sym )                // - variable to be initialized
 ;
+NAME CppOnceOnlyDataName(       // CREATE NAME FOR ONCE ONLY CHECK OF COMDAT DATA
+    SYMBOL sym );
 NAME CppStaticOnceOnlyName(     // CREATE NAME FOR ONCE ONLY CHECK OF STATICS
     void )
 ;

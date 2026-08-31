@@ -1155,6 +1155,17 @@ NAME CppStaticOnceOnlyName(     // CREATE NAME FOR ONCE ONLY CHECK OF STATICS
 }
 
 
+NAME CppOnceOnlyDataName(       // CREATE NAME FOR ONCE ONLY CHECK OF COMDAT DATA
+    SYMBOL sym )                // - data symbol being initialized
+{
+    char *save;
+
+    save = setMangling( IN_NAME_STATIC_ONCE );
+    appendFullSymName( sym );
+    return( retMangling( save ) );
+}
+
+
 NAME CppArrayDtorName(          // CREATE NAME FOR ARRAY DTOR
     TYPE ar_type )              // - array type
 {

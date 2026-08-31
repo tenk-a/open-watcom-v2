@@ -471,7 +471,13 @@ static void dataInitAbandon( void )
         dataInitPopStack();
     }
     if( currInit->once_only ) {
-        StaticInitFuncEnd( currInit->once_only_label );
+        if( currInit->location == DL_EXTERNAL_PUBLIC ) {
+            dataInitCodeFileOpen( false );
+            StaticInitFuncEnd( currInit->once_only_label );
+            dataInitCodeFileClose();
+        } else {
+            StaticInitFuncEnd( currInit->once_only_label );
+        }
     }
 
     currInit->state = DS_ABANDONED;
@@ -1071,6 +1077,10 @@ void DataInitFinish( INITIALIZE_DATA *init )
             break;
         }
         sym->flags |= SYMF_INITIALIZED;
+        if( currInit->once_only && currInit->location == DL_EXTERNAL_PUBLIC ) {
+            StaticInitFuncEnd( currInit->once_only_label );
+            currInit->once_only = 0;
+        }
         /* must be called after symbol is initialized */
         CgSegIdData( sym, dataInitSegIdControl() );
         dataInitCodeFileClose();
@@ -1191,10 +1201,18 @@ static void dataInitEmitExpr( PTREE node )
             currInit->once_only = 1;
             currInit->once_only_label = StaticInitFuncBeg();
         }
-        /* fall through */
+        break;
+    case DL_EXTERNAL_PUBLIC:
+        if( !currInit->once_only
+         && currInit->dinfo != NULL
+         && currInit->dinfo->sym != NULL
+         && SymIsComdatData( currInit->dinfo->sym ) ) {
+            currInit->once_only = 1;
+            currInit->once_only_label = ComdatDataInitBeg( currInit->dinfo->sym );
+        }
+        break;
     case DL_INTERNAL_AUTO:
     case DL_EXTERNAL_STATIC:
-    case DL_EXTERNAL_PUBLIC:
         break;
     }
     IcEmitExpr( node );
