@@ -4286,11 +4286,25 @@ PTREE AnalyseOperator(          // ANALYSE AN OPERATOR
 }
 
 
+static unsigned analyseUnevalDepth;
+
+bool AnalyseUnevalExpr(         // TEST IF ANALYSING AN UNEVALUATED OPERAND
+    void )
+{
+    return( analyseUnevalDepth != 0 );
+}
+
 PTREE AnalyseNode(              // ANALYSE PTREE NODE FOR SEMANTICS
     PTREE expr )                // - current node
 {
+    bool uneval;
+
     if( expr->flags & PTF_ALREADY_ANALYSED ) {
         return( expr );
+    }
+    uneval = ( (expr->flags & PTF_UNEVAL) != 0 );
+    if( uneval ) {
+        ++analyseUnevalDepth;
     }
     CtxTokenLocn( &expr->locn );
     switch( expr->op ) {
@@ -4338,6 +4352,9 @@ PTREE AnalyseNode(              // ANALYSE PTREE NODE FOR SEMANTICS
         break;
     }
     expr->flags |= PTF_ALREADY_ANALYSED;
+    if( uneval ) {
+        --analyseUnevalDepth;
+    }
     return( expr );
 }
 

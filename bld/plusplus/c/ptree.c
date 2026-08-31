@@ -534,6 +534,22 @@ bool PTreePropogateError(       // CHECK AND PROPOGATE ERRORS FROM SUB-TREES
 }
 
 
+static PTREE markUneval(
+    PTREE expr )
+{
+    expr->flags |= PTF_UNEVAL;
+    return( expr );
+}
+
+PTREE PTreeMarkUneval(
+    PTREE tree )
+{
+    if( tree != NULL ) {
+        tree = PTreeTraversePostfix( tree, &markUneval );
+    }
+    return( tree );
+}
+
 PTREE PTreeTraversePostfix(     // TRAVERSE A PTREE IN (LEFT,RIGHT,SELF) ORDER
     PTREE tree,                 // - tree to be traversed
     PTREE (*visit_rtn)          // - visiting routine

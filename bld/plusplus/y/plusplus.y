@@ -967,7 +967,7 @@ unary-expression
     | Y_TILDE expect-type-name Y_TYPE_NAME Y_LEFT_PAREN expression-list-opt Y_RIGHT_PAREN
     { $$ = setLocation( PTreeUnary( CO_TILDE, MakeFunctionLikeCast( sendType( $3 ), $5 ) ), &yylp[1] ); }
     | Y_SIZEOF unary-expression
-    { $$ = setLocation( PTreeUnary( CO_SIZEOF_EXPR, $2 ), &yylp[1] ); }
+    { $$ = setLocation( PTreeUnary( CO_SIZEOF_EXPR, PTreeMarkUneval( $2 ) ), &yylp[1] ); }
     | Y_SIZEOF Y_LEFT_PAREN type-id Y_RIGHT_PAREN
     { $$ = setLocation( PTreeUnary( CO_SIZEOF_TYPE, $3 ), &yylp[1] ); }
     | new-expression

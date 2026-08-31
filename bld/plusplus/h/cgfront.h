@@ -284,6 +284,8 @@ PTREE AnalyseNew(               // ANALYSE A "NEW" OPERATOR
     PTREE expr,                 // - "new" expression
     TYPE type )                 // - type of expression
 ;
+bool AnalyseUnevalExpr(         // TEST IF ANALYSING AN UNEVALUATED OPERAND
+    void );
 PTREE AnalyseNode(              // ANALYSE PTREE NODE FOR SEMANTICS
     PTREE expr )                // - current node
 ;

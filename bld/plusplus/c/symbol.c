@@ -1118,6 +1118,9 @@ SYMBOL SymMarkRefed(            // MARK SYMBOL AS REFERENCED
     SYMBOL base;                // - original symbol, minus default args
     SYMBOL orig;                // - original symbol, when thunk
 
+    if( AnalyseUnevalExpr() ) {
+        return( sym );
+    }
     base = sym;
     if( SymIsFunction( base ) ) {
         while( base->id == SYMC_DEFAULT ) {
