@@ -6835,7 +6835,7 @@ DECL_INFO *InsertDeclInfo( SCOPE insert_scope, DECL_INFO *dinfo )
                     CErr2p( ERR_INLINE_MEMBER_FRIEND, check_sym );
                 }
                 ScopeAddFriendSym( class_scope, check_sym );
-            } else {
+            } else if( !IsTemplateInstantiationActive() ) {
                 CErr1( ERR_FRIEND_NOT_IN_CLASS );
             }
         }

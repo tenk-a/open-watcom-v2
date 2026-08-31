@@ -2987,7 +2987,11 @@ SYMBOL TemplateFunctionTranslate( SYMBOL sym, bool friend_fn,
         /* so any inline functions that are parsed during this function are OK */
         templateData.translate_fn = NULL;
         sym = replace_sym;
-        *parse_scope = sym_scope->enclosing;
+        if( sym_scope->enclosing != NULL ) {
+            *parse_scope = sym_scope->enclosing;
+        } else {
+            *parse_scope = sym_scope;
+        }
     } else {
         if( !friend_fn ) {      /* friends don't need to be members */
             makeSureSymIsAMember( sym_scope, sym );
