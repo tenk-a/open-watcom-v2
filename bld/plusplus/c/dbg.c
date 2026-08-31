@@ -284,9 +284,9 @@ void DumpCgFront(               // DUMP GENERATED CODE
     unsigned uvalue;            // - value with opcode
     VBUF vbuf;
 
-    opcode_name = DbgIcOpcode( ins->opcode );
+    opcode_name = DbgIcOpcode( ins->u.opcode );
     uvalue = ins->value.uvalue;
-    switch( optypes[ins->opcode] ) {
+    switch( optypes[ins->u.opcode] ) {
     case DBG_OPCODE_SYM :
         printf(                 F_NAME
                 " "             F_BUF_FMT
@@ -349,7 +349,7 @@ void DumpCgFront(               // DUMP GENERATED CODE
     case DBG_OPCODE_STR :
     case DBG_OPCODE_CON :
     case DBG_OPCODE_BIN :
-        switch( ins->opcode ) {
+        switch( ins->u.opcode ) {
         case IC_OPR_BINARY :
         case IC_OPR_UNARY :
             printf(                 F_NAME
@@ -1293,7 +1293,7 @@ static void dumpPTreeNode(      // DUMP A PARSE TREE NODE
                     " "             F_NAME
                     " value"        F_ADDR
                   , node
-                  , DbgIcOpcode( node->u.ic.opcode )
+                  , DbgIcOpcode( node->u.ic.u.opcode )
                   , node->u.ic.value.pvalue
                   );
             dumpNodeType( node );

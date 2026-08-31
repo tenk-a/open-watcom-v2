@@ -411,7 +411,7 @@ static char *textPTREE(         // GET TEXT FOR A PARSE-TREE NODE
         type_add = printTypes;
         break;
     case PT_IC :
-        text = stxpcpy( buffer, DbgIcOpcode( pnode->u.ic.opcode ) );
+        text = stxpcpy( buffer, DbgIcOpcode( pnode->u.ic.u.opcode ) );
         text = stxpcpy( text, " " );
         text = stxcpy( text, pnode->u.ic.value.uvalue );
         type_add = printTypes;
