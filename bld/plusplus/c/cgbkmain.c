@@ -668,6 +668,37 @@ static unsigned cgDestructGroup(// DESTRUCT UP TO STATE ENTRY
 
 
 
+static SE* cgDirectBound(
+    SE* bound )
+{
+    STATE_VAR sv;
+
+    for( ; bound != NULL; ) {
+        switch( bound->base.se_type ) {
+        case DTC_SET_SV :
+            bound = bound->set_sv.se;
+            continue;
+        case DTC_CTOR_TEST :
+            bound = bound->base.prev;
+            continue;
+        default :
+            break;
+        }
+        if( bound->base.gen )
+            break;
+        sv = bound->base.state_var;
+        if( sv == 0 ) {
+            bound = NULL;
+            break;
+        }
+        do {
+            bound = bound->base.prev;
+        } while( !bound->base.gen || bound->base.state_var != sv );
+    }
+    return( bound );
+}
+
+
 static void cgDestructStab(     // DESTRUCT STATE TABLE UP TO STATE ENTRY
     SE* bound,                  // - bounding state entry
     FN_CTL* fctl,               // - function information
@@ -675,6 +706,10 @@ static void cgDestructStab(     // DESTRUCT STATE TABLE UP TO STATE ENTRY
     DGRP_FLAGS flags )          // - controlling flags
 {
     int count;                  // - # of destructions
+
+    if( DtmTabularFunc( fctl ) && 0 == ( flags & DGRP_TEMPS ) ) {
+        bound = cgDirectBound( bound );
+    }
 
     switch( fctl->dtor_method ) {
     default :
