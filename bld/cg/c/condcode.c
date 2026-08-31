@@ -39,6 +39,7 @@
 #include "insdead.h"
 #include "optab.h"
 #include "overlap.h"
+#include "revcond.h"
 #include "condcode.h"
 
 
@@ -74,6 +75,15 @@ static  bool    UselessCompare( instruction *ins, cc_handle cc, name *zero )
 
     if( cc->state == UNKNOWN_STATE )
         return( false );
+    if( _IsFloating( ins->type_class ) ) {
+        if( cc->ins == NULL )
+            return( false );
+        if( !_OpIsCompare( cc->ins->head.opcode ) )
+            return( false );
+        if( SourceCond( ins ) != SourceCond( cc->ins ) ) {
+            return( false );
+        }
+    }
 #if _TARGET & _TARG_370
     if( opcode != OP_CMP_EQUAL && opcode != OP_CMP_NOT_EQUAL ) {
         if( cc->op_type != ins->type_class ) {

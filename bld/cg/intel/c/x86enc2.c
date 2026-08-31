@@ -58,6 +58,7 @@
 #include "split.h"
 #include "namelist.h"
 #include "i64.h"
+#include "revcond.h"
 #include "x86enc.h"
 #include "x86enc2.h"
 #include "feprotos.h"
@@ -164,7 +165,35 @@ byte    CondCode( instruction *cond )
  */
 {
     issigned        is_signed;
+    byte            code;
 
+    if( _IsFloating( cond->type_class ) && _FPULevel( FPU_87 ) ) {
+        switch( SourceCond( cond ) ) {
+        case OP_CMP_EQUAL:
+            code = 4;
+            break;
+        case OP_CMP_NOT_EQUAL:
+            code = 5;
+            break;
+        case OP_CMP_GREATER:
+            code = 7;
+            break;
+        case OP_CMP_LESS_EQUAL:
+            code = 2;
+            break;
+        case OP_CMP_LESS:
+            code = 4;
+            break;
+        case OP_CMP_GREATER_EQUAL:
+            code = 3;
+            break;
+        default:
+            return( UCondTable[cond->head.opcode - FIRST_CONDITION] );
+        }
+        if( cond->ins_flags & INS_COND_FLIPPED )
+            code ^= 1;
+        return( code );
+    }
     if( _FPULevel( FPU_87 ) ) {
         is_signed = SIGNED_87;
     } else {

@@ -79,4 +79,15 @@ void    FlipCond( instruction *ins ) {
 /* what to do to a conditional if we complement (!) it */
 
     ins->head.opcode = FlipOpcode( ins->head.opcode );
+    if( _IsFloating( ins->type_class ) ) {
+        ins->ins_flags ^= INS_COND_FLIPPED;
+    }
+}
+
+opcode_defs     SourceCond( instruction *ins ) {
+/*******************************************/
+
+    if( ins->ins_flags & INS_COND_FLIPPED )
+        return( FlipOpcode( ins->head.opcode ) );
+    return( ins->head.opcode );
 }

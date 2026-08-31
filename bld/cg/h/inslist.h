@@ -70,6 +70,7 @@ typedef enum {
         INS_CC_USED             = 0x20,
         INS_RISCIFIED           = 0x40,
         INS_CODE_POINTER        = 0x80,
+        INS_COND_FLIPPED        = 0x100,
         INS_INDEX_ADJUST        = INS_CODE_POINTER,     /* used by scheduler */
         INS_SPLIT               = INS_PROMOTED,         /* used by FixMem16Moves() */
 } instruction_flags;

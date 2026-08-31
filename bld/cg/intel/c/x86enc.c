@@ -59,6 +59,7 @@
 #include "rgtbl.h"
 #include "split.h"
 #include "namelist.h"
+#include "revcond.h"
 #include "fixindex.h"
 #include "x86segs.h"
 #include "x86enc.h"
@@ -933,8 +934,8 @@ static  void    DoP5Divide( instruction *ins )
 #endif
 
 
-static  void    SetCC( void )
-/****************************
+static  void    SetCC( instruction *ins )
+/****************************************
  * Generate code to set the condition codes based on an 8087 FCMP instruction
  */
 {
@@ -974,7 +975,38 @@ static  void    SetCC( void )
             LayModRM( FPStatWord ); /*  ..              */
         }
     }
-    AddByte( 0x9e );                /*  SAHF            */
+    switch( SourceCond( ins ) ) {
+    case OP_CMP_EQUAL:
+    case OP_CMP_NOT_EQUAL:
+        AddByte( 0x80 );
+        AddByte( 0xe4 );
+        AddByte( 0x45 );
+        AddByte( 0x80 );
+        AddByte( 0xfc );
+        AddByte( 0x40 );
+        break;
+    case OP_CMP_LESS:
+        AddByte( 0x80 );
+        AddByte( 0xe4 );
+        AddByte( 0x45 );
+        AddByte( 0x80 );
+        AddByte( 0xfc );
+        AddByte( 0x01 );
+        break;
+    case OP_CMP_LESS_EQUAL:
+        AddByte( 0x80 );
+        AddByte( 0xe4 );
+        AddByte( 0x45 );
+        AddByte( 0xfe );
+        AddByte( 0xcc );
+        AddByte( 0x80 );
+        AddByte( 0xfc );
+        AddByte( 0x40 );
+        break;
+    default:
+        AddByte( 0x9e );            /*  SAHF            */
+        break;
+    }
 }
 
 
@@ -2394,7 +2426,7 @@ void    GenObjCode( instruction *ins )
         case G_FTST:
         case G_FCOMPP:
             Used87 = true;
-            SetCC();
+            SetCC( ins );
             break;
         case G_FWAIT:
             Used87 = true;
@@ -2414,11 +2446,11 @@ void    GenObjCode( instruction *ins )
         case G_MCOMP:
             LayMF( left );
             LayModRM( left );
-            SetCC();
+            SetCC( ins );
             break;
         case G_RCOMP:
             LayST( left );
-            SetCC();
+            SetCC( ins );
             break;
         case G_DEBUG:
             EmitDbgInfo( ins );
