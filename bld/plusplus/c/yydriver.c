@@ -121,6 +121,7 @@ struct parse_stack {
     TOKEN_LOCN          template_record_locn;
     REWRITE             *template_record_tokens;
     VSTK_CTL            angle_stack;
+    YYTOKENTYPE         la_prev_token;
     char                *expect;
     boolbit             no_super_tokens             : 1;
     boolbit             use_saved_tokens            : 1;
@@ -878,6 +879,56 @@ static YYTOKENTYPE templateScopedChain( PARSE_STACK *state, bool special_typenam
     }
 }
 
+static YYTOKENTYPE relexScopedAfterTemplate( PARSE_STACK *state, PTREE wrong,
+                        bool special_typename )
+{
+    PTREE gap;
+    PTREE id;
+    PTREE curr;
+    PTREE scope_tree;
+    PTREE new_id;
+    TYPE template_type;
+    TYPE template_class_type;
+    NAME name;
+    SCOPE scope;
+    lk_result id_check;
+
+    if( wrong == NULL || wrong->op != PT_BINARY || wrong->cgop != CO_STORAGE )
+        return( Y_IMPOSSIBLE );
+    gap = wrong->u.subtree[0];
+    if( gap == NULL || gap->op != PT_BINARY || gap->cgop != CO_COLON_COLON )
+        return( Y_IMPOSSIBLE );
+    if( gap->u.subtree[0] != NULL || gap->u.subtree[1] != NULL )
+        return( Y_IMPOSSIBLE );
+    id = wrong->u.subtree[1];
+    if( id == NULL || id->op != PT_ID )
+        return( Y_IMPOSSIBLE );
+    template_type = BindTemplateClass( state->class_colon, NULL, false );
+    name = SimpleTypeName( template_type );
+    template_class_type = ClassType( template_type );
+    scope_tree = PTreeId( name );
+    setLocation( scope_tree, &yylocation );
+    scope_tree->type = template_class_type;
+    if( template_class_type != NULL ) {
+        scope_tree->u.id.scope = template_class_type->u.c.scope;
+    }
+    curr = makeBinary( CO_COLON_COLON, NULL, scope_tree );
+    new_id = PTreeId( id->u.id.name );
+    setLocation( new_id, &yylocation );
+    yylval.tree = makeBinary( CO_STORAGE, curr, new_id );
+    yylval.tree->flags |= special_typename ? PTF_TYPENAME : 0;
+    if( template_class_type != NULL ) {
+        scope = template_class_type->u.c.scope;
+        id_check = lexCategory( scope, new_id, LK_NULL, &yylval.tree->sym_name );
+        if( id_check == LK_TEMPLATE ) {
+            return( Y_TEMPLATE_SCOPED_TEMPLATE_NAME );
+        } else if( id_check == LK_TYPE ) {
+            return( Y_TEMPLATE_SCOPED_TYPE_NAME );
+        }
+    }
+    return( Y_TEMPLATE_SCOPED_ID );
+}
+
 static YYTOKENTYPE globalChain( PARSE_STACK *state, bool special_typename )
 {
     PTREE tree;
@@ -929,6 +980,10 @@ static YYTOKENTYPE specialAngleBracket( PARSE_STACK *state, YYTOKENTYPE token )
             if( angle_state->paren_depth == 0 ) {
                 VstkPop( &(state->angle_stack) );
                 token = Y_GT_SPECIAL;
+            }
+        } else if( token == Y_GT_SPECIAL ) {
+            if( angle_state->paren_depth == 0 ) {
+                VstkPop( &(state->angle_stack) );
             }
         } else if( ( CompVars.cxxstd >= STD_CXX11 )
           && ( token == Y_RSHIFT ) ) {
@@ -982,6 +1037,13 @@ static YYTOKENTYPE yylex( PARSE_STACK *state )
     state->favour_reduce = false;
     state->favour_shift = false;
     if( state->use_saved_tokens ) {
+        bool replay_colon_colon;
+        bool replay_typename;
+
+        replay_colon_colon = state->special_colon_colon;
+        state->special_colon_colon = false;
+        replay_typename = state->special_typename;
+        state->special_typename = false;
         saved_token = VstkIndex( &(state->look_ahead_storage), state->look_ahead_index );
         yylval = saved_token->yylval;
         yylocation = saved_token->yylocation;
@@ -1001,6 +1063,20 @@ static YYTOKENTYPE yylex( PARSE_STACK *state )
             if( id_check != LK_TYPE ) {
                 yylval.tree->type = NULL;
                 token = Y_ID;
+            }
+            break;
+        case Y_TEMPLATE_SCOPED_ID:
+        case Y_TEMPLATE_SCOPED_TYPE_NAME:
+        case Y_TEMPLATE_SCOPED_TEMPLATE_NAME:
+            if( replay_colon_colon && state->class_colon != NULL ) {
+                YYTOKENTYPE relexed;
+                relexed = relexScopedAfterTemplate( state, yylval.tree, replay_typename );
+                if( relexed != Y_IMPOSSIBLE ) {
+                    token = relexed;
+                    PTreeFreeSubtrees( saved_token->yylval.tree );
+                    saved_token->yylval = yylval;
+                    saved_token->yytok = relexed;
+                }
             }
             break;
         }
@@ -1032,10 +1108,21 @@ static YYTOKENTYPE yylex( PARSE_STACK *state )
         if( flags.no_super_token ) {
             token = yytranslate[CurToken];
         } else {
-            if( flags.special_colon_colon ) {
+            if( flags.special_colon_colon && state->class_colon != NULL ) {
                 token = templateScopedChain( state, flags.special_typename );
             } else {
                 token = globalChain( state, flags.special_typename );
+                if( state->look_ahead_active
+                 && state->la_prev_token == Y_GT_SPECIAL ) {
+                    switch( token ) {
+                    case Y_GLOBAL_ID:
+                    case Y_GLOBAL_UNKNOWN_ID:
+                    case Y_GLOBAL_TYPE_NAME:
+                    case Y_GLOBAL_TEMPLATE_ID:
+                        token = Y_TEMPLATE_SCOPED_ID;
+                        break;
+                    }
+                }
             }
         }
         break;
@@ -1103,8 +1190,15 @@ static YYTOKENTYPE yylex( PARSE_STACK *state )
     if( ( token != Y_SCOPED_TILDE ) && ( token != Y_TEMPLATE_SCOPED_TILDE ) ) {
         state->scope_member = NULL;
     }
-    if( !state->look_ahead_active ) {
-        token = specialAngleBracket( state, token );
+    if( state->look_ahead_active
+     && token == Y_TEMPLATE_NAME
+     && LAToken == T_LT ) {
+        angle_bracket_stack *angle_state = VstkPush( &(state->angle_stack) );
+        angle_state->paren_depth = 0;
+    }
+    token = specialAngleBracket( state, token );
+    if( state->look_ahead_active ) {
+        state->la_prev_token = token;
     }
     currToken = token;
     return( token );
@@ -1388,6 +1482,7 @@ static void commonInit( PARSE_STACK *stack )
     stack->look_ahead_index = 0;
     stack->template_record_tokens = NULL;
     stack->class_colon = NULL;
+    stack->la_prev_token = Y_IMPOSSIBLE;
     stack->scope_member = NULL;
     VstkOpen( &(stack->angle_stack), sizeof(angle_bracket_stack), 16 );
     stack->expect = NULL;
