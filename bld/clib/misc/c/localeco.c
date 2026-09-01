@@ -46,14 +46,14 @@ static struct lconv C_lconv = {
     "",         /* char *grouping;          */
     "",         /* char *positive_sign;     */
     "",         /* char *negative_sign;     */
-    CHAR_MAX,   /* char int_frac_digits;    */
-    CHAR_MAX,   /* char frac_digits;        */
-    CHAR_MAX,   /* char p_cs_precedes;      */
-    CHAR_MAX,   /* char p_sep_by_space;     */
-    CHAR_MAX,   /* char n_cs_precedes;      */
-    CHAR_MAX,   /* char n_sep_by_space;     */
-    CHAR_MAX,   /* char p_sign_posn;        */
-    CHAR_MAX,   /* char n_sign_posn;        */
+    (char)UCHAR_MAX,  /* char int_frac_digits;    */
+    (char)UCHAR_MAX,  /* char frac_digits;        */
+    (char)UCHAR_MAX,  /* char p_cs_precedes;      */
+    (char)UCHAR_MAX,  /* char p_sep_by_space;     */
+    (char)UCHAR_MAX,  /* char n_cs_precedes;      */
+    (char)UCHAR_MAX,  /* char n_sep_by_space;     */
+    (char)UCHAR_MAX,  /* char p_sign_posn;        */
+    (char)UCHAR_MAX,  /* char n_sign_posn;        */
 };
 
 
