@@ -282,6 +282,7 @@ _WMRTLINK int __F_NAME(__Strtold,__wStrtold)( const CHAR_TYPE *bufptr,
     int                 sigdigits;
     int                 exponent;
     const CHAR_TYPE     *cur_ptr;
+    const CHAR_TYPE     *start;
     long_double         ld;
     flt_flags           flags;
     CHAR_TYPE           buffer[MAX_SIG_DIG + 1];
@@ -290,12 +291,19 @@ _WMRTLINK int __F_NAME(__Strtold,__wStrtold)( const CHAR_TYPE *bufptr,
     int                 neg;
     char                hex;
 
+    start   = bufptr;
     cur_ptr = bufptr;
     flags   = subject_seq( bufptr, &cur_ptr );
     bufptr  = cur_ptr;
 
     hex = ( flags & HEX_FOUND );
     neg = ( flags & NEGATIVE_NUMBER ) ? _NEGATIVE : 0;
+
+    if( flags & INVALID_SEQ ) {
+        hex = 0;
+        neg = 0;
+        bufptr = start;
+    }
 
     if( flags & (INFINITY_FOUND | NAN_FOUND) ) {
 #ifdef _LONG_DOUBLE_
@@ -330,6 +338,14 @@ _WMRTLINK int __F_NAME(__Strtold,__wStrtold)( const CHAR_TYPE *bufptr,
     }
 
     flags |= parse_float( hex, bufptr, buffer, &cur_ptr, &exponent, &sigdigits );
+    if( cur_ptr == bufptr ) {
+        if( hex ) {
+            cur_ptr = bufptr - 1;
+        } else {
+            cur_ptr = start;
+            neg = 0;
+        }
+    }
     if( endptr != NULL ) {
         *endptr = (CHAR_TYPE *)cur_ptr;
     }
