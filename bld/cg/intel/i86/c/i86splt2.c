@@ -853,8 +853,62 @@ instruction     *rHIGHCMP( instruction *ins )
 /*******************************************/
 {
     name                *name1;
+    instruction         *low;
+    instruction         *high;
+    type_class_def      half_type_class;
+    type_class_def      quarter_type_class;
+    cond_dst_idx        true_idx;
+    cond_dst_idx        false_idx;
+    cond_dst_idx        first_idx;
 
     name1 = ins->operands[0];
+    if( ( ins->head.opcode == OP_CMP_EQUAL
+       || ins->head.opcode == OP_CMP_NOT_EQUAL )
+      && ( ins->type_class == FS || ins->type_class == FD ) ) {
+        half_type_class = HalfClass[ins->type_class];
+        true_idx = _TrueIndex( ins );
+        false_idx = _FalseIndex( ins );
+        first_idx = ( ins->head.opcode == OP_CMP_EQUAL ) ? false_idx : true_idx;
+        if( ins->type_class == FD ) {
+            quarter_type_class = HalfClass[half_type_class];
+            high = MakeCondition( OP_BIT_TEST_TRUE,
+                        HighPart( HighPart( name1, half_type_class ), quarter_type_class ),
+                        AllocIntConst( 0x7fff ),
+                        first_idx, NO_JUMP, quarter_type_class );
+            DupSeg( ins, high );
+            PrefixIns( ins, high );
+            low = MakeCondition( OP_CMP_NOT_EQUAL,
+                        LowPart( HighPart( name1, half_type_class ), quarter_type_class ),
+                        AllocIntConst( 0 ),
+                        first_idx, NO_JUMP, quarter_type_class );
+            DupSeg( ins, low );
+            PrefixIns( ins, low );
+            low = MakeCondition( OP_CMP_NOT_EQUAL,
+                        HighPart( LowPart( name1, half_type_class ), quarter_type_class ),
+                        AllocIntConst( 0 ),
+                        first_idx, NO_JUMP, quarter_type_class );
+            DupSeg( ins, low );
+            PrefixIns( ins, low );
+            low = MakeCondition( ins->head.opcode,
+                        LowPart( LowPart( name1, half_type_class ), quarter_type_class ),
+                        AllocIntConst( 0 ),
+                        true_idx, false_idx, quarter_type_class );
+        } else {
+            high = MakeCondition( OP_BIT_TEST_TRUE,
+                        HighPart( name1, half_type_class ),
+                        AllocIntConst( 0x7fff ),
+                        first_idx, NO_JUMP, half_type_class );
+            DupSeg( ins, high );
+            PrefixIns( ins, high );
+            low = MakeCondition( ins->head.opcode,
+                        LowPart( name1, half_type_class ),
+                        AllocIntConst( 0 ),
+                        true_idx, false_idx, half_type_class );
+        }
+        DupSeg( ins, low );
+        ReplIns( ins, low );
+        return( high );
+    }
     switch( ins->type_class ) {
     /* floating point comparison with 0*/
     case FD:

@@ -428,8 +428,47 @@ instruction     *rHIGHCMP( instruction *ins )
 /********************************************
  * floating point comparison with 0 */
 {
+    name                *left;
+    instruction         *low;
+    instruction         *high;
+    type_class_def      half_type_class;
+    cond_dst_idx        true_idx;
+    cond_dst_idx        false_idx;
+    cond_dst_idx        first_idx;
+
+    left = ins->operands[0];
+    if( ins->head.opcode == OP_CMP_EQUAL
+      || ins->head.opcode == OP_CMP_NOT_EQUAL ) {
+        true_idx = _TrueIndex( ins );
+        false_idx = _FalseIndex( ins );
+        first_idx = ( ins->head.opcode == OP_CMP_EQUAL ) ? false_idx : true_idx;
+        if( ins->type_class == FD ) {
+            half_type_class = HalfClass[ins->type_class];
+            high = MakeCondition( OP_BIT_TEST_TRUE,
+                            HighPart( left, half_type_class ),
+                            AllocS32Const( 0x7fffffff ),
+                            first_idx, NO_JUMP, half_type_class );
+            DupSeg( ins, high );
+            PrefixIns( ins, high );
+            low = MakeCondition( ins->head.opcode,
+                            LowPart( left, half_type_class ),
+                            AllocS32Const( 0 ),
+                            true_idx, false_idx, half_type_class );
+            DupSeg( ins, low );
+            ReplIns( ins, low );
+            return( high );
+        }
+        ChangeType( ins, SW );
+        ins->operands[1] = AllocS32Const( 0x7fffffff );
+        if( ins->head.opcode == OP_CMP_EQUAL ) {
+            ins->head.opcode = OP_BIT_TEST_FALSE;
+        } else {
+            ins->head.opcode = OP_BIT_TEST_TRUE;
+        }
+        return( ins );
+    }
     if( ins->type_class == FD ) {
-        ins->operands[0] = HighPart( ins->operands[0], SW );
+        ins->operands[0] = HighPart( left, SW );
     }
     ChangeType( ins, SW );
     return( ins );
