@@ -37,17 +37,25 @@
 _WMRTLINK double remainder(double x, double y)
 {
 double r;
+double ay;
+double half;
 
     if(__math_errhandling_flag != 0 && 
        ((isinf(x) && !isnan(y)) || (y == 0 && !isnan(x))))
     {
         __reporterror(DOMAIN, __func__, x, y, NAN);
         return NAN;
-    }   
+    }
 
     r = fmod(x, y);
-    if(r > y/2.0)
-        return -r;
-    else
-        return r;
+    ay = fabs(y);
+    half = ay / 2.0;
+    if(fabs(r) > half) {
+        r = (r > 0.0) ? r - ay : r + ay;
+    } else if(fabs(r) == half) {
+        if(fmod((x - r) / y, 2.0) != 0.0) {
+            r = (r > 0.0) ? r - ay : r + ay;
+        }
+    }
+    return r;
 }
