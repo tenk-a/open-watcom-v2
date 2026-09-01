@@ -50,12 +50,27 @@
 _WCRTLINK size_t _NEARFAR(mbrtowc,_fmbrtowc)( wchar_t _FFAR *pwc, const char _FFAR *s, size_t n, mbstate_t _FFAR *ps )
 {
     int                 rc;
-
-    /* unused parameters */ (void)ps;
+    char                mbc[MB_LEN_MAX + 1];
 
     /*** Check the simple cases ***/
-    if( s == NULL )
+    if( s == NULL ) {
+        if( ps != NULL )
+            *ps = 0;
         return( 0 );            /* always in initial state */
+    }
+    if( ps != NULL && *ps != 0 ) {
+        /*** Finish the character left over by an earlier call ***/
+        if( n == 0 )
+            return( (size_t)-2 );
+        mbc[0] = (char)*ps;
+        mbc[1] = *s;
+        rc = _NEARFAR(mbtowc,_fmbtowc)( pwc, mbc, MB_LEN_MAX );
+        *ps = 0;
+        if( rc == MB_LEN_MAX )
+            return( 1 );
+        lib_set_errno( EILSEQ );
+        return( (size_t)-1 );
+    }
     if( n == 0 )
         return( (size_t)-2 );   /* can't process nothing */
 
@@ -64,6 +79,8 @@ _WCRTLINK size_t _NEARFAR(mbrtowc,_fmbrtowc)( wchar_t _FFAR *pwc, const char _FF
     if( rc != -1 ) {
         return( rc );
     } else if( n < MB_LEN_MAX && _ismbblead( CHAR2INT( *s ) ) ) {
+        if( ps != NULL )
+            *ps = (unsigned char)*s;
         return( (size_t)-2 );               /* incomplete, possibly valid */
     } else {
         lib_set_errno( EILSEQ );                /* encoding error */
