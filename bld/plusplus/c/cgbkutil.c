@@ -807,7 +807,13 @@ SYMBOL CgBackOpDelete(          // GET ADDRESIBLE OPERATOR DELETE FOR A TYPE
     op_del = NULL;
     result = ScopeFindNaked( TypeScope( type ), CppOperatorName( CO_DELETE ) );
     if( result != NULL ) {
-        op_del = ClassFunMakeAddressable( result->sym_name->name_syms );
+        SYMBOL usual;           // - usual deallocation function
+
+        usual = SymDefaultOpDelete( result->sym_name->name_syms );
+        if( usual == NULL ) {
+            usual = result->sym_name->name_syms;
+        }
+        op_del = ClassFunMakeAddressable( usual );
         ScopeFreeResult( result );
     }
     return( op_del );

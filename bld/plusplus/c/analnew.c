@@ -115,6 +115,12 @@ static SEARCH_RESULT *findNewDelOp( SCOPE search_scope, NAME name )
     result = NULL;
     if( ! ScopeType( search_scope, SCOPE_FILE ) ) {
         result = ScopeFindMember( search_scope, name );
+        if( result != NULL ) {
+            if( SymDefaultOpDelete( result->sym_name->name_syms ) == NULL ) {
+                ScopeFreeResult( result );
+                result = NULL;
+            }
+        }
     }
     // if not found in class scope; search file scope
     if( result == NULL ) {
@@ -135,8 +141,10 @@ static SYMBOL accessDelete(     // ACCESS DELETE OPERATOR SYMBOL
 
     /* there is always an "operator delete" */
     result = findNewDelOp( scope, CppOperatorName( delete_op ) );
-    /* remember that delete cannot be overloaded */
-    del_sym = result->sym_name->name_syms;
+    del_sym = SymDefaultOpDelete( result->sym_name->name_syms );
+    if( del_sym == NULL ) {
+        del_sym = result->sym_name->name_syms;
+    }
     if( presult == NULL ) {
         ScopeFreeResult( result );
     } else {

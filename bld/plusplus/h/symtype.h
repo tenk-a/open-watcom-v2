@@ -1611,6 +1611,7 @@ extern TYPE MakeBasedModifier( type_flag, bool, PTREE );
 extern TYPE MakeBitfieldType( DECL_SPEC *, TYPE, unsigned, unsigned );
 extern uint_32 TypeHash( TYPE type );
 extern bool ArrowMemberOK( SYMBOL );
+extern bool TypeIsSize_t( TYPE );
 extern DECL_INFO *MakeNewDynamicArray( PTREE );
 extern DECL_INFO *MakeNewPointer( specifier_t, DECL_INFO *, PTREE );
 extern DECL_INFO *MakeNewDeclarator( DECL_SPEC *, DECL_INFO *, DECL_INFO * );

@@ -6155,7 +6155,8 @@ bool ArrowMemberOK( SYMBOL sym )
     return( false );
 }
 
-static bool isSize_t( TYPE arg )
+bool TypeIsSize_t( TYPE arg )
+/***************************/
 {
     TypeStripTdMod( arg );
     switch( arg->id ) {
@@ -6193,7 +6194,7 @@ static void verifyNewFirstArg( NAME name, TYPE fn_type )
     TYPE arg;
 
     arg = fn_type->u.f.args->type_list[0];
-    if( ! isSize_t( arg ) ) {
+    if( ! TypeIsSize_t( arg ) ) {
         CErr2p( ERR_OPERATOR_NEW_FIRST_ARG, name );
     }
 }
@@ -6205,16 +6206,6 @@ static void verifyDelFirstArg( NAME name, TYPE fn_type )
     arg = fn_type->u.f.args->type_list[0];
     if( ! isVoidPtr( arg ) ) {
         CErr2p( ERR_OPERATOR_DEL_FIRST_ARG, name );
-    }
-}
-
-static void verifyDelSecondArg( NAME name, TYPE fn_type )
-{
-    TYPE arg;
-
-    arg = fn_type->u.f.args->type_list[1];
-    if( ! isSize_t( arg ) ) {
-        CErr2p( ERR_OPERATOR_DEL_SECOND_ARG, name );
     }
 }
 
@@ -6587,24 +6578,15 @@ void VerifySpecialFunction( SCOPE scope, DECL_INFO *dinfo )
         if( ! isVoid( fn_type->of ) ) {
             CErr2p( ERR_OPERATOR_DEL_RETURNS_VOID, name );
         }
-        if( is_a_member ) {
-            if( num_args != 1 && num_args != 2 ) {
-                CErr2p( ERR_OPERATOR_MUST_HAVE_1_OR_2_ARGS, name );
-                extraInfoAboutArgs( num_args, is_a_member, non_static_member );
-            }
+        if( num_args == 0 ) {
+            CErr2p( ERR_OPERATOR_MUST_HAVE_1_ARG, name );
+            extraInfoAboutArgs( num_args, is_a_member, non_static_member );
         } else {
-            if( num_args != 1 ) {
-                CErr2p( ERR_OPERATOR_MUST_HAVE_1_ARG, name );
-                extraInfoAboutArgs( num_args, is_a_member, non_static_member );
-            }
+            verifyDelFirstArg( name, fn_type );
+        }
+        if( ! is_a_member ) {
             verifyNotInNameSpace( scope, dinfo, name );
             fn_type = stripPragma( fn_type, sym );
-        }
-        if( num_args > 0 ) {
-            verifyDelFirstArg( name, fn_type );
-            if( is_a_member && num_args > 1 ) {
-                verifyDelSecondArg( name, fn_type );
-            }
         }
         break;
     default:

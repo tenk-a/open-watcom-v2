@@ -829,16 +829,32 @@ void DeclVerifyNoOtherCLinkage( SYMBOL sym, SYMBOL exclude )
     } RingIterEnd( check )
 }
 
+static void verifyOneUsualOpDelete( SYMBOL_NAME sym_name, SYMBOL sym, NAME name )
+{
+    SCOPE scope;
+    SYMBOL curr;
+
+    scope = sym_name->containing;
+    if( ! SymIsUsualOpDelete( sym, scope ) ) {
+        return;
+    }
+    RingIterBeg( sym_name->name_syms, curr ) {
+        if( ( curr != sym ) && SymIsUsualOpDelete( curr, scope ) ) {
+            CErr2p( ERR_FUNCTION_CANNOT_BE_OVERLOADED, name );
+            break;
+        }
+    } RingIterEnd( curr )
+}
+
 static void verifyCanBeOverloaded( SYMBOL_NAME sym_name, SYMBOL sym, NAME name )
 {
     SCOPE scope;
 
     if( MainProcedure( sym ) ) {
         CErr1( ERR_MAIN_CANNOT_BE_OVERLOADED );
-    } else if( name == CppOperatorName( CO_DELETE ) ) {
-        CErr2p( ERR_FUNCTION_CANNOT_BE_OVERLOADED, name );
-    } else if( name == CppOperatorName( CO_DELETE_ARRAY ) ) {
-        CErr2p( ERR_FUNCTION_CANNOT_BE_OVERLOADED, name );
+    } else if( ( name == CppOperatorName( CO_DELETE ) )
+            || ( name == CppOperatorName( CO_DELETE_ARRAY ) ) ) {
+        verifyOneUsualOpDelete( sym_name, sym, name );
     } else if( sym->id != SYMC_DEFAULT ) {
         scope = sym_name->containing;
         if( CurrLinkage == CLinkage ) {

@@ -883,6 +883,53 @@ bool SymIsOpDelar(              // TEST IF SYMBOL IS "operator delete[]"
 }
 
 
+static bool symIsUsualDealloc(   // TEST FOR A USUAL DEALLOCATION FUNCTION
+    SYMBOL op_del,              // - operator delete/delete[]
+    bool is_member )            // - true ==> declared in a class scope
+{
+    arg_list *args;             // - argument list
+
+    if( ! SymIsFunction( op_del ) ) {
+        return( false );
+    }
+    args = SymFuncArgList( op_del );
+    if( args->num_args == 1 ) {
+        return( true );
+    }
+    if( is_member && args->num_args == 2 && TypeIsSize_t( args->type_list[1] ) ) {
+        return( true );
+    }
+    return( false );
+}
+
+
+bool SymIsUsualOpDelete(        // TEST IF SYMBOL IS A USUAL DEALLOCATION FUNCTION
+    SYMBOL op_del,              // - operator delete/delete[]
+    SCOPE scope )               // - scope containing the symbol
+{
+    return( symIsUsualDealloc( op_del, ScopeType( scope, SCOPE_CLASS ) ) );
+}
+
+
+SYMBOL SymDefaultOpDelete(      // FIND THE USUAL DEALLOCATION FUNCTION IN A RING
+    SYMBOL ring )               // - ring of "operator delete" symbols
+{
+    SYMBOL curr;                // - current symbol
+    bool is_member;             // - true ==> ring lives in a class scope
+
+    if( ring == NULL ) {
+        return( NULL );
+    }
+    is_member = ScopeType( SymScope( ring ), SCOPE_CLASS );
+    RingIterBeg( ring, curr ) {
+        if( symIsUsualDealloc( curr, is_member ) ) {
+            return( curr );
+        }
+    } RingIterEnd( curr )
+    return( NULL );
+}
+
+
 bool SymIsUDC(                  // TEST IF SYMBOL IS USER-DEFINED CONVERSION
     SYMBOL udc )                // - symbol in question
 {

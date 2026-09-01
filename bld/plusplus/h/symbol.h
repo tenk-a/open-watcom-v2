@@ -273,6 +273,13 @@ bool SymIsOpDel(                // TEST IF SYMBOL IS "operator delete"
 bool SymIsOpDelar(              // TEST IF SYMBOL IS "operator delete[]"
     SYMBOL op_del )             // - potential operator delete[]
 ;
+bool SymIsUsualOpDelete(        // TEST IF SYMBOL IS A USUAL DEALLOCATION FUNCTION
+    SYMBOL op_del,              // - potential operator delete
+    SCOPE scope )               // - scope containing the symbol
+;
+SYMBOL SymDefaultOpDelete(      // FIND THE USUAL DEALLOCATION FUNCTION IN A RING
+    SYMBOL ring )               // - ring of "operator delete" symbols
+;
 bool SymIsPure(                 // TEST IF A PURE VIRTUAL FUNCTION
     SYMBOL sym )                // - a function
 ;
