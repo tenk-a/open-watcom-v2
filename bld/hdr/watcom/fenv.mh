@@ -11,7 +11,8 @@
 
 :include readonly.sp
 
-#if !defined(__STDC_VERSION__) || __STDC_VERSION__ >= 199901L
+:: Always enable C99 stuff
+::#if !defined(__STDC_VERSION__) || __STDC_VERSION__ >= 199901L
 
 :include owrtlink.sp
 
@@ -102,5 +103,5 @@ _WCRTLINK extern int  feupdateenv( const fenv_t *__envp );
 
 :include cplusepi.sp
 
-#endif
+::#endif
 #endif
