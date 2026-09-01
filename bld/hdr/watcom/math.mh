@@ -250,7 +250,7 @@ extern int __math_errhandling_flag;
 /* As an extension, support Watcom errors as well */
 #define MATH_ERRWATCOM  4
 
-#define math_errhandling __math_errhandling_flag
+#define math_errhandling (__math_errhandling_flag & (MATH_ERRNO | MATH_ERREXCEPT))
 
 :include extepi.sp
 :include nsstdepi.sp

@@ -54,7 +54,7 @@ _WMRTLINK complex __zmath2err( unsigned int err_info, complex *arg1, complex *ar
     res.realpart = 0.0;
     res.imagpart = 0.0;
     
-    if( math_errhandling & MATH_ERRWATCOM ) {
+    if( __math_errhandling_flag & MATH_ERRWATCOM ) {
         __rterrmsg( why, __rtmathfuncname( err_info & FP_FUNC_MASK ) );
         if( err_info & V_ZERO ) {
             res.realpart = 0.0;

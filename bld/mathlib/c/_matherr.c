@@ -143,7 +143,7 @@ _WMRTLINK int __reporterror( int type, const char *name, double arg1, double arg
     ret = 0;
     __reporterrorsimple( type );
     if( _RWD_matherr != NULL ) {
-        if( math_errhandling & MATH_ERRWATCOM ) {
+        if( __math_errhandling_flag & MATH_ERRWATCOM ) {
             report.type = type;
             report.name = name;
             report.arg1 = arg1;
