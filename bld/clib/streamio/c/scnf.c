@@ -508,7 +508,8 @@ static const unsigned char * _WCNEAR makelist( const unsigned char *format, unsi
 static int _WCNEAR scan_arb( PTR_SCNF_SPECS specs, va_list *pargs, const UCHAR_TYPE **format )
 {
     unsigned            width;
-    FAR_STRING          str;
+    FAR_ASCII_STRING    str;
+    char                chsize;
     int                 len;
     bool                not_flag;
     INTCHAR_TYPE        c;
@@ -527,17 +528,24 @@ static int _WCNEAR scan_arb( PTR_SCNF_SPECS specs, va_list *pargs, const UCHAR_T
 #if !defined( __WIDECHAR__ )
     *format = makelist( *format, scanset );
 #endif
+    if( specs->long_var ) {
+        chsize = sizeof( wchar_t );
+    } else if( specs->short_var ) {
+        chsize = 1;
+    } else {
+        chsize = CHARSIZE;
+    }
     if( specs->assign ) {
 #if defined( __FAR_SUPPORT__ )
         if( specs->far_ptr ) {
-            str = va_arg( *pargs, CHAR_TYPE _WCFAR * );
+            str = va_arg( *pargs, char _WCFAR * );
         } else if( specs->near_ptr ) {
-            str = va_arg( *pargs, CHAR_TYPE _WCNEAR * );
+            str = va_arg( *pargs, char _WCNEAR * );
         } else {
-            str = va_arg( *pargs, CHAR_TYPE * );
+            str = va_arg( *pargs, char * );
         }
 #else
-        str = va_arg( *pargs, CHAR_TYPE * );
+        str = va_arg( *pargs, char * );
 #endif
         GET_MAXELEM( pargs, maxelem );
     }
@@ -570,14 +578,52 @@ static int _WCNEAR scan_arb( PTR_SCNF_SPECS specs, va_list *pargs, const UCHAR_T
 #endif
         if( specs->assign ) {
             CHECK_ELEMS( maxelem, nelem, -1 );
-            *str++ = c;
+            if( chsize == 1 ) {
+#if defined( __WIDECHAR__ ) && defined( CLIB_USE_MBCS_TRANSLATION )
+                char        mbBuf[MB_CUR_MAX];
+
+                if( wctomb( mbBuf, c ) != -1 ) {
+                    *str++ = mbBuf[0];
+                    if( _ismbblead( (unsigned char)mbBuf[0] ) ) {
+                        CHECK_ELEMS( maxelem, nelem, -1 );
+                        *str++ = mbBuf[1];
+                    }
+                } else {
+                    return( 0 );
+                }
+#else
+                *str++ = TO_ASCII( c );
+#endif
+            } else {
+#if !defined( __WIDECHAR__ ) && defined( CLIB_USE_MBCS_TRANSLATION )
+                wchar_t     wc;
+                char        mbBuf[MB_CUR_MAX];
+
+                mbBuf[0] = c;
+                if( _ismbblead( (unsigned char)mbBuf[0] ) )
+                    mbBuf[1] = cget( specs );
+                if( mbtowc( &wc, mbBuf, MB_CUR_MAX ) != -1 ) {
+                    *PTR_WIDE( str ) = wc;
+                    str = (FAR_ASCII_STRING)( PTR_WIDE( str ) + 1 );
+                } else {
+                    return( 0 );
+                }
+#else
+                *PTR_WIDE( str ) = TO_WIDE( c );
+                str = (FAR_ASCII_STRING)( PTR_WIDE( str ) + 1 );
+#endif
+            }
         }
         ++len;
     }
     if( specs->assign
       && len > 0 ) {
         CHECK_ELEMS( maxelem, nelem, -1 );
-        *str = NULLCHAR;
+        if( chsize == 1 ) {
+            *str = '\0';
+        } else {
+            *PTR_WIDE( str ) = L'\0';
+        }
     }
 #if defined( __WIDECHAR__ )
     while( (c = *(*format)++) != STRING( ']' ) )  /* skip past format specifier */
@@ -641,6 +687,62 @@ static int _WCNEAR scan_float( PTR_SCNF_SPECS specs, va_list *pargs )
                 goto done;
             }
         } while( __F_NAME(isdigit,iswdigit)( c ) );
+    }
+    if( specs->short_var == 0
+      && len == 1
+      && num_str[-1] == '0'
+      && ( c == STRING( 'x' ) || c == STRING( 'X' ) ) ) {
+        *num_str++ = TO_ASCII( c );
+        ++len;
+        if( (c = cgetw( specs )) == INTCHAR_EOF )
+            goto done;
+        while( __F_NAME(isxdigit,iswxdigit)( c ) ) {
+            *num_str++ = TO_ASCII( c );
+            ++len;
+            if( (c = cgetw( specs )) == INTCHAR_EOF ) {
+                goto done;
+            }
+        }
+        if( c == STRING( '.' ) ) {
+            *num_str++ = '.';
+            ++len;
+            if( (c = cgetw( specs )) == INTCHAR_EOF )
+                goto done;
+            while( __F_NAME(isxdigit,iswxdigit)( c ) ) {
+                *num_str++ = TO_ASCII( c );
+                ++len;
+                if( (c = cgetw( specs )) == INTCHAR_EOF ) {
+                    goto done;
+                }
+            }
+        }
+        if( c == STRING( 'p' )
+          || c == STRING( 'P' ) ) {
+            *num_str++ = TO_ASCII( c );
+            ++len;
+            if( (c = cgetw( specs )) == INTCHAR_EOF )
+                goto done;
+            if( c == STRING( '+' )
+              || c == STRING( '-' ) ) {
+                *num_str++ = TO_ASCII( c );
+                ++len;
+                if( (c = cgetw( specs )) == INTCHAR_EOF ) {
+                    goto done;
+                }
+            }
+            if( !__F_NAME(isdigit,iswdigit)( c ) ) {
+                len = 0;
+            } else {
+                do {
+                    *num_str++ = TO_ASCII( c );
+                    ++len;
+                    if( (c = cgetw( specs )) == INTCHAR_EOF ) {
+                        goto done;
+                    }
+                } while( __F_NAME(isdigit,iswdigit)( c ) );
+            }
+        }
+        goto ugdone;
     }
     if( c == STRING( '.' ) ) {
         *num_str++ = '.';
@@ -1055,6 +1157,8 @@ int _INTERNAL __F_NAME(__scnf,__wscnf)( PTR_SCNF_SPECS specs, const CHAR_TYPE *_
             case STRING( 'X' ):
                 match_len = scan_int( specs, &args, 16, true );
                 goto check_match;
+            case STRING( 'a' ):
+            case STRING( 'A' ):
             case STRING( 'e' ):
             case STRING( 'E' ):
             case STRING( 'f' ):
