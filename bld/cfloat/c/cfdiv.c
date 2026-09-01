@@ -252,5 +252,8 @@ cfloat  *CFDiv( cfhandle h, cfloat *f1, cfloat *f2 )
      * normalize result
      */
     CFClean( result );
+    if( result->sign == 0 ) {
+        result->nzero = ( CFEffSign( f1 ) != CFEffSign( f2 ) );
+    }
     return( result );
 }

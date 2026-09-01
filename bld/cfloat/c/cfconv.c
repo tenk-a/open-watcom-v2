@@ -48,6 +48,7 @@ static struct STRUCT_cfloat( 4 )    MaxNegI8 = {
     3,              /* mantissa length ten */
     0,              /* allocation length */
     -1,             /* negative */
+    0,              /* not a negative zero */
     { '1','2','8',0 }
 };
 
@@ -56,6 +57,7 @@ static struct STRUCT_cfloat( 4 )    MaxU8 = {
     3,              /* mantissa length ten */
     0,              /* allocation length */
     1,              /* positive */
+    0,              /* not a negative zero */
     { '2','5','5',0 }
 };
 
@@ -64,6 +66,7 @@ static struct STRUCT_cfloat( 6 )    MaxNegI16 = {
     5,              /* mantissa length ten */
     0,              /* allocation length */
     -1,             /* negative */
+    0,              /* not a negative zero */
     { '3','2','7','6','8',0 }
 };
 
@@ -72,6 +75,7 @@ static struct STRUCT_cfloat( 6 )    MaxU16 = {
     5,              /* mantissa length ten */
     0,              /* allocation length */
     1,              /* positive */
+    0,              /* not a negative zero */
     { '6','5','5','3','5',0 }
 };
 
@@ -80,6 +84,7 @@ static struct STRUCT_cfloat( 11 )   MaxNegI32 = {
     10,             /* mantissa length ten */
     0,              /* allocation length */
     -1,             /* negative */
+    0,              /* not a negative zero */
     { '2','1','4','7','4','8','3','6','4','8',0 }
 };
 
@@ -88,6 +93,7 @@ static struct STRUCT_cfloat( 11 )   MaxU32 = {
     10,             /* mantissa length ten */
     0,              /* allocation length */
     1,              /* positive */
+    0,              /* not a negative zero */
     { '4','2','9','4','9','6','7','2','9','5',0 }
 };
 
@@ -96,6 +102,7 @@ static struct STRUCT_cfloat( 20 )   MaxNegI64 = {
     19,             /* mantissa length ten */
     0,              /* allocation length */
     -1,             /* negative */
+    0,              /* not a negative zero */
     { '9','2','2','3','3','7','2','9','3','6','8','5','4','7','7','5','8','0','7',0 }
 };
 
@@ -104,6 +111,7 @@ static struct STRUCT_cfloat( 21 )   MaxU64 = {
     20,             /* mantissa length ten */
     0,              /* allocation length */
     1,              /* positive */
+    0,              /* not a negative zero */
     { '1','8','4','4','6','7','4','4','0','7','3','7','0','9','5','5','1','6','1','5',0 }
 };
 
@@ -115,6 +123,7 @@ static struct STRUCT_cfloat( 11 )   High64Mult = {
     10,             /* mantissa length ten */
     0,              /* allocation length */
     1,              /* positive */
+    0,              /* not a negative zero */
     { '4','2','9','4','9','6','7','2','9','6',0 }
 };
 
@@ -130,6 +139,7 @@ static struct STRUCT_cfloat( 10 )   MaxPosFloat = {
     9,          /* mantissa length ten */
     0,          /* allocation length */
     1,          /* positive */
+    0,          /* not a negative zero */
     { '3','4','0','2','8','2','3','4','7',0 }
 };
 
@@ -142,6 +152,7 @@ static struct STRUCT_cfloat( 18 )   MinPosFloat = {
     17,         /* mantissa length ten */
     0,          /* allocation length */
     1,          /* positive */
+    0,          /* not a negative zero */
     { '7','0','0','6','4','9','2','3','2','1','6','2','4','0','8','5','4',0 }
 };
 
@@ -153,6 +164,7 @@ static struct STRUCT_cfloat( 18 )   MaxPosDouble = {
     17,         /* mantissa length ten */
     0,          /* allocation length */
     1,          /* positive */
+    0,          /* not a negative zero */
     { '1','7','9','7','6','9','3','1','3','4','8','6','2','3','1','5','7',0 }
 };
 
@@ -165,6 +177,7 @@ static struct STRUCT_cfloat( 18 )   MinPosDouble = {
     17,         /* mantissa length ten */
     0,          /* allocation length */
     1,          /* positive */
+    0,          /* not a negative zero */
     { '2','4','7','0','3','2','8','2','2','9','2','0','6','2','3','2','7',0 }
 };
 
@@ -218,7 +231,7 @@ char    *CFCnvFS( cfloat *f, char *buffer, int maxlen )
     if( len + 5 + I16DIGITS > maxlen ) {
         len = maxlen - 5 - I16DIGITS;
     }
-    if( f->sign == -1 ) {
+    if( CFEffSign( f ) < 0 ) {
         *buffer++ = '-';
     }
     *buffer++ = f->mant[0];
@@ -344,8 +357,11 @@ cfloat  *CFTrunc( cfhandle h, cfloat *f )
     cfloat      *result;
     int         len;
 
-    if( f->exp <= 0 )
-        return( CFAlloc( h, 1 ) );
+    if( f->exp <= 0 ) {
+        result = CFAlloc( h, 1 );
+        result->nzero = ( CFEffSign( f ) < 0 );
+        return( result );
+    }
     len = f->exp;
     result = CFCopy( h, f );
     if( result->len <= len )
@@ -363,8 +379,11 @@ cfloat  *CFRound( cfhandle h, cfloat *f )
     cfloat      *result;
     int         len;
 
-    if( f->exp < 0 )
-        return( CFAlloc( h, 1 ) );
+    if( f->exp < 0 ) {
+        result = CFAlloc( h, 1 );
+        result->nzero = ( CFEffSign( f ) < 0 );
+        return( result );
+    }
     len = f->exp;
     if( f->len <= len )
         return( CFCopy( h, f ) );

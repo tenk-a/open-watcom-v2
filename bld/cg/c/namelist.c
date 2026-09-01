@@ -142,6 +142,7 @@ name    *AllocConst( float_handle cf_value )
     int_value = CFCnvF32( cf_value );
     test = CFTest( cf_value );
     if( test == 0
+      && CFEffSign( cf_value ) > 0
       && ConstZero != NULL ) {
         CFFree( &cgh, cf_value );
         return( ConstZero );
@@ -155,7 +156,8 @@ name    *AllocConst( float_handle cf_value )
     for( new_c = Names[N_CONSTANT]; new_c != NULL; new_c = new_c->n.next_name ) {
         if( new_c->c.const_type == CONS_ABSOLUTE ) {
             if( new_c->c.lo.u.int_value == int_value ) {
-                if( CFCompare( new_c->c.u.cfval, cf_value ) == 0 ) {
+                if( CFCompare( new_c->c.u.cfval, cf_value ) == 0
+                  && CFEffSign( new_c->c.u.cfval ) == CFEffSign( cf_value ) ) {
                     CFFree( &cgh, cf_value );
                     // move constant found to front of list
                     *last = new_c->n.next_name;
@@ -183,7 +185,8 @@ name    *AllocConst( float_handle cf_value )
     }
     if( ConstZero == NULL
       && new_c->c.lo.u.int_value == 0
-      && test == 0 ) {
+      && test == 0
+      && CFEffSign( cf_value ) > 0 ) {
         ConstZero = new_c;
     }
     if( int_value == 0 ) {

@@ -154,6 +154,7 @@ static  cfloat  *CSSum( cfhandle h, cfloat *f1, cfloat *f2, int (*arith)( int, i
 cfloat  *CFAdd( cfhandle h, cfloat *f1, cfloat *f2 )
 /**************************************************/
 {
+    cfloat      *result;
     int         ord;
 
     switch( f1->sign + 3 * f2->sign ) {
@@ -177,7 +178,9 @@ cfloat  *CFAdd( cfhandle h, cfloat *f1, cfloat *f2 )
     case  1:                 /* f2 is zero*/
         return( CFCopy( h, f1 ) );
     case  0:
-        return( CFAlloc( h, 1 ) );
+        result = CFAlloc( h, 1 );
+        result->nzero = ( f1->nzero && f2->nzero );
+        return( result );
     }
     return( NULL ); // shut up compiler
 }
@@ -213,7 +216,9 @@ cfloat  *CFSub( cfhandle h, cfloat *f1, cfloat *f2 )
     case  1:                 /* f2 is zero*/
         return( CFCopy( h, f1 ) );
     case  0:
-        return( CFAlloc( h, 1 ) );
+        result = CFAlloc( h, 1 );
+        result->nzero = ( f1->nzero && !f2->nzero );
+        return( result );
     }
     return( NULL ); // shut up compiler
 }
@@ -221,7 +226,18 @@ cfloat  *CFSub( cfhandle h, cfloat *f1, cfloat *f2 )
 void    CFNegate( cfloat *f )
 /***************************/
 {
+    if( f->sign == 0 ) {
+        f->nzero = !f->nzero;
+    }
     f->sign = -f->sign;
+}
+
+int     CFEffSign( cfloat *f )
+/****************************/
+{
+    if( f->sign != 0 )
+        return( f->sign );
+    return( f->nzero ? -1 : 1 );
 }
 
 int     CFCompare( cfloat *f1, cfloat *f2 )
@@ -285,6 +301,7 @@ void    CFClean( cfloat *f )
             break;
         if( new_len == 1 ) { /* it's zero!*/
             f->exp = 1;
+            f->nzero = ( f->sign < 0 );
             f->sign = 0;
             f->len = 1;
             f->mant[1] = NULLCHAR;
@@ -308,4 +325,5 @@ void    CFClean( cfloat *f )
     }
     f->len = new_len;
     f->mant[new_len] = NULLCHAR;
+    f->nzero = 0;
 }

@@ -41,6 +41,7 @@
     int             len; \
     size_t          alloc; \
     signed char     sign; \
+    signed char     nzero; \
     char            mant[ x ]; \
 }
 
@@ -115,6 +116,7 @@ extern  cfloat      *CFInverse( cfhandle h, cfloat *f );
 extern  cfloat      *CFAdd( cfhandle h, cfloat *f1, cfloat *f2 );
 extern  cfloat      *CFSub( cfhandle h, cfloat *f1, cfloat *f2 );
 extern  void        CFNegate( cfloat *f );
+extern  int         CFEffSign( cfloat *f );
 extern  int         CFCompare( cfloat *f1, cfloat *f2 );
 extern  int         CFTest( cfloat *f );
 extern  int         CFExp( cfloat *f );

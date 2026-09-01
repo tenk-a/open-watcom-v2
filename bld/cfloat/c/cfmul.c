@@ -93,6 +93,8 @@ cfloat  *CFMul( cfhandle h, cfloat *f1, cfloat *f2 )
             result = sum;
         }
         result->sign = sgn;
+    } else {
+        result->nzero = ( CFEffSign( f1 ) != CFEffSign( f2 ) );
     }
     return( result );
 }

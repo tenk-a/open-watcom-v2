@@ -75,6 +75,7 @@ cfloat  *CFAlloc( cfhandle h, size_t size )
      * Init result to 0 (zero)
      */
     result->sign = 0;
+    result->nzero = 0;
     result->exp = 1;
     result->len = 1;
     result->alloc = size;

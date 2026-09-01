@@ -62,6 +62,7 @@ static struct STRUCT_cfloat( 18 )     MaxIEEE32 = {
                         9,              /* mantissa length base ten */
                         0,              /* allocation length */
                         1,              /* sign: positive */
+                        0,              /* not a negative zero */
                         {'3','4','0','2','8','2','3','4','7',0 }
                         };
 
@@ -71,6 +72,7 @@ static struct STRUCT_cfloat( 19 )     MinIEEE32 = {
                         9,              /* mantissa length base ten */
                         0,              /* allocation length */
                         1,              /* sign: positive */
+                        0,              /* not a negative zero */
                         {'1','4','0','1','2','9','8','4','6', 0 }
                         };
 
@@ -80,6 +82,7 @@ static struct STRUCT_cfloat( 18 )     MaxIEEE64 = {
                         17,             /* mantissa length base ten */
                         0,              /* allocation length */
                         1,              /* sign: positive */
+                        0,              /* not a negative zero */
                         { '1','7','9','7','6','9','3','1','3','4','8','6','2','3','1','5','7',0 }
                         };
 
@@ -89,6 +92,7 @@ static struct STRUCT_cfloat( 19 )     MinIEEE64 = {
                         18,             /* mantissa length base ten */
                         0,              /* allocation length */
                         1,              /* sign: positive */
+                        0,              /* not a negative zero */
                         { '4','9','4','0','6','5','6','4','5','8','4','1','2','4','6','5','4','4',0}
                         };
 
