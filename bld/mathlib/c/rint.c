@@ -44,7 +44,9 @@
 
 _WMRTLINK double rint( double x )
 {
-    int roundmode;
+    int     roundmode;
+    double  f;
+    double  d;
 
     roundmode = fegetround();
     switch( roundmode ) {
@@ -60,6 +62,14 @@ _WMRTLINK double rint( double x )
         }
     case FE_TONEAREST:
     default:
-        return( round( x ) );
+        f = floor( x );
+        d = x - f;
+        if( d > 0.5 || ( d == 0.5 && fmod( f, 2.0 ) != 0.0 ) ) {
+            f += 1.0;
+        }
+        if( f == 0.0 && x < 0.0 ) {
+            f = -f;
+        }
+        return( f );
     }
 }
