@@ -1157,6 +1157,13 @@ static OV_RESULT compareArgument(
 }
 #endif
 
+static bool isTemplateFn(           // TEST IF SYMBOL COMES FROM A FUNCTION TEMPLATE
+    SYMBOL sym )                    // - candidate symbol
+{
+    return( (SymDefArgBase( sym )->flags & SYMF_TEMPLATE_FN) != 0 );
+}
+
+
 static OV_RESULT compareFunction(
 /*******************************/
     FNOV_LIST *first
@@ -1235,11 +1242,11 @@ static OV_RESULT compareFunction(
     }
     if( retn == OV_CMP_SAME ) {
         // prefer non-template functions
-        if( ( first->sym->flags & SYMF_TEMPLATE_FN )
-         && (second->sym->flags & SYMF_TEMPLATE_FN) == 0 ) {
+        if( isTemplateFn( first->sym )
+         && !isTemplateFn( second->sym ) ) {
             retn = OV_CMP_BETTER_SECOND;
-        } else if( (first->sym->flags & SYMF_TEMPLATE_FN) == 0
-                && ( second->sym->flags & SYMF_TEMPLATE_FN ) ) {
+        } else if( !isTemplateFn( first->sym )
+                && isTemplateFn( second->sym ) ) {
             retn = OV_CMP_BETTER_FIRST;
         }
     }
@@ -1361,11 +1368,11 @@ static void resolveOneList( FNOV_LIST **list, FNOV_LIST **match,
                 }
                 if( result == OV_CMP_SAME ) {
                     // prefer non-template functions
-                    if( ( (*match)->sym->flags & SYMF_TEMPLATE_FN )
-                      && (curr->sym->flags & SYMF_TEMPLATE_FN) == 0 ) {
+                    if( isTemplateFn( (*match)->sym )
+                      && !isTemplateFn( curr->sym ) ) {
                         result = OV_CMP_BETTER_SECOND;
-                    } else if( ((*match)->sym->flags & SYMF_TEMPLATE_FN) == 0
-                            && ( curr->sym->flags & SYMF_TEMPLATE_FN ) ) {
+                    } else if( !isTemplateFn( (*match)->sym )
+                            && isTemplateFn( curr->sym ) ) {
                         result = OV_CMP_BETTER_FIRST;
                     }
                 }
