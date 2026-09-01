@@ -611,7 +611,6 @@ FLTSUPPFUNC void __cvtld( long_double *pld, CVT_INFO *cvt, char *buf )
         int_char = '0';
         switch( fpclass ) {
         case FP_ZERO:
-            cvt->sign = 0;                  // force sign to +0.0
             xexp = 0;
             m.u64.u._64[0] = 0;
             break;
@@ -683,7 +682,6 @@ FLTSUPPFUNC void __cvtld( long_double *pld, CVT_INFO *cvt, char *buf )
     }
     switch( fpclass ) {
     case FP_ZERO:
-        cvt->sign = 0;              // force sign to +0.0
         xexp = 0;
         break;
     case FP_SUBNORMAL:
@@ -872,7 +870,6 @@ FLTSUPPFUNC void __cvtld( long_double *pld, CVT_INFO *cvt, char *buf )
         nsig = 1;
         xexp = 0;
         stkbuf[0] = '0';
-        cvt->sign = 0;
         p = stkbuf;
     }
     if( (cvt->flags & FPCVT_F_FMT)
