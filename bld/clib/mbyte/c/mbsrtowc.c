@@ -42,7 +42,7 @@ _WCRTLINK size_t _NEARFAR(mbsrtowcs,_fmbsrtowcs)( wchar_t _FFAR *dst, const char
     wchar_t             wc;
     size_t              charsConverted = 0;
     const char _FFAR *  mbcPtr = *src;
-    size_t              rc;
+    size_t              rc = 1;
 
     /*** Process the characters, one by one ***/
     if( dst != NULL ) {
@@ -59,6 +59,7 @@ _WCRTLINK size_t _NEARFAR(mbsrtowcs,_fmbsrtowcs)( wchar_t _FFAR *dst, const char
             }
         }
         if( rc == 0 ) {
+            *dst = L'\0';
             *src = NULL;
         } else {
             *src = mbcPtr;

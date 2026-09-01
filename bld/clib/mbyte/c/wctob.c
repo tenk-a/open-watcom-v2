@@ -50,6 +50,8 @@ _WCRTLINK int wctob( wint_t c )
 {
     unsigned char       mbc[MB_LEN_MAX + 1];
 
+    if( c == WEOF )
+        return( EOF );
     if( wctomb( (char *)mbc, c ) == -1 )
         return( EOF );
     if( _mbclen( mbc ) == 1 ) {
