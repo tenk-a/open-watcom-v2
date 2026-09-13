@@ -1,0 +1,18 @@
+/* 001: a STRINGTABLE holding multibyte (UTF-8) text.
+ *
+ * Compiled with "wrc -zku8" the text is converted to UTF-16 in the .res file.
+ * The length prefix stored in front of each string must count UTF-16 code
+ * units, not the bytes of the source text.
+ *
+ * id 1 : "ABC"    -> 3 bytes, 3 UTF-16 units  (same, so it never shows the bug)
+ * id 2 : 3 kanji  -> 9 bytes, 3 UTF-16 units  (differs)
+ * id 3 : "XY"     -> 2 bytes, 2 UTF-16 units
+ */
+#include <windows.h>
+
+STRINGTABLE
+BEGIN
+    1,  "ABC"
+    2,  "日本語"
+    3,  "XY"
+END
